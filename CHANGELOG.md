@@ -189,6 +189,9 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 ### Fixed
 
+- The browser refuses an execution plan that expires later than a plan's lifetime after its own reads of the chain,
+  or that was built with another slippage tolerance or deviation band than the page asks for. The page now states
+  both parameters in its request. Before, a server could have stretched how long a checked plan stayed signable.
 - Index pages no longer shift on load (cumulative layout shift 0.215, now 0): the mono font is preloaded, and
   the copy button holds its place before the page is interactive.
 - The index explorer sends its table in the first response instead of a placeholder: the swap moved the footer on
