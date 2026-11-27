@@ -167,6 +167,10 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
   a mocked wallet, a blocked plan, the jurisdiction gate), keyboard-only runs of publish and execute with a check of
   the focus indicator at every stop, and screenshot baselines of six pages at 375, 768 and 1440 px in both themes,
   rendered on Linux with `bun run test:visual:update`. `docs/development/testing.md` describes them.
+- Bounded executor design, `docs/architecture/bounded-executor.md`, and a simulation of it in
+  `contracts/test/simulation` with tests of every bound. Not deployed and not audited; the landing page lists
+  automated execution as not shipped.
+- `SECURITY.md`: how to report a vulnerability privately, what to expect, and the scope. No audit is claimed.
 
 ### Changed
 
