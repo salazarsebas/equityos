@@ -21,6 +21,7 @@
     "test:e2e:chain": "playwright test --config playwright.chain.config.ts"
   },
   "dependencies": {
+    "@anthropic-ai/sdk": "1.16.0",
     "@base-org/account": "2.6.0",
     "@equityos/contracts-abi": "workspace:*",
     "@equityos/core": "workspace:*",

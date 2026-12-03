@@ -176,6 +176,10 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
   version and whether it passes every check, read from the registry on each load. An index that cannot be read, or
   is not found, gets a badge that says so and claims nothing. The index page shows the badge with copyable Markdown
   and HTML.
+- An explanation on each index page: the composition, rules and changes from the previous version in plain
+  sentences, labelled as generated analysis, each with the fields it states and the time of its data. Fixed
+  templates write it by default. With `EXPLANATION_ANTHROPIC_API_KEY` set on the server, a model writes it instead,
+  and its answer is shown only when every number and asset in it matches a field it cites.
 
 ### Changed
 
