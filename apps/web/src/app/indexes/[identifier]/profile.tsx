@@ -29,6 +29,7 @@ import { type Composition as CompositionKind, getRegistryReader, type IndexVersi
 import { RegistryNotDeployedState, RegistryNotice } from "../registry-states";
 import { Composition, CompositionSkeleton, CurrentStatus, type SnapshotResult } from "./composition";
 import { BadgeEmbed } from "./badge-embed";
+import { Explanation, ExplanationSkeleton } from "./explanation";
 import { NewVersionSlot } from "./new-version-slot";
 import { Methodology, Performance, VersionHistory } from "./sections";
 import { VerificationPanel } from "./verification-panel";
@@ -224,6 +225,7 @@ function specTextOf(view: IndexVersionView): string | null {
 
 const SECTIONS = [
   { href: "#composition-heading", label: "Composition" },
+  { href: "#explanation-heading", label: "Explanation" },
   { href: "#verification-heading", label: "Verification" },
   { href: "#methodology-heading", label: "Methodology" },
   { href: "#versions-heading", label: "Version history" },
@@ -324,6 +326,14 @@ export async function IndexProfilePage({ identifier, version }: { identifier: st
               <Composition view={view} snapshot={snapshot} />
             </Suspense>
           </section>
+
+          <Suspense fallback={<ExplanationSkeleton />}>
+            <Explanation
+              view={view}
+              previous={history.find(({ version }) => version === view.version - 1)}
+              snapshot={snapshot}
+            />
+          </Suspense>
         </>
       ) : null}
 

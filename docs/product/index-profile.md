@@ -43,11 +43,12 @@ One version of one index, in a fixed order:
    "Compare with another index".
 2. **Key facts.** Number of constituents, largest weight, rebalance rule, date of the last publication.
 3. **Composition.** Every constituent with its target weight, its reference price and its status now.
-4. **Verification.** The panel described below.
-5. **Embeddable badge.** The [verification badge](#verification-badge) with Markdown and HTML to copy.
-6. **Methodology.** The rules of the spec in plain language.
-7. **Version history.** Every recent version with what it changed.
-8. **Performance.** A statement that none is shown.
+4. **Explanation.** The composition, rules and changes in plain sentences, described [below](#the-explanation).
+5. **Verification.** The panel described below.
+6. **Embeddable badge.** The [verification badge](#verification-badge) with Markdown and HTML to copy.
+7. **Methodology.** The rules of the spec in plain language.
+8. **Version history.** Every recent version with what it changed.
+9. **Performance.** A statement that none is shown.
 
 The name, the description, the composition and the methodology come from the spec, and are shown only when the
 version passes every check. For a version that fails one, the page shows the failed check first and nothing
@@ -147,6 +148,30 @@ Every line is generated from one field of the spec by a fixed template in
 `apps/web/src/lib/indexes/methodology.ts`. No text is written by a language model, and the same spec always
 produces the same text. The rules are, in order: universe, weighting, weight bounds, rebalance trigger, minimum
 interval and pricing source, followed by four fixed sentences on what an index does not do.
+
+## The explanation
+
+A few sentences, labelled "Generated analysis", that say what the version holds: the number of constituents and
+the weighting, the largest target weights, the combined weight of the others, the weight bounds, the rebalance rule
+and, when the version before is verified, how many constituents were added and removed, weights changed and other
+rules changed. Under each sentence the page lists the fields it states, and under the section the data it was built
+from: the published spec of the version (and of the version before), and the time the asset list that gives the
+token symbols was read. It uses no market data other than those symbols and states no price.
+
+`apps/web/src/lib/indexes/explain.ts` builds it:
+
+- `explanationFields` is the catalog of every field a sentence may cite, each with the exact text it is written as.
+- `templateExplanation` writes the sentences with fixed templates. It needs no service, and the same spec always
+  gives the same text.
+- `checkSentence` accepts a sentence only when it cites at least one field of the catalog, every number, address
+  and ticker-like word in it appears in the value of a field it cites, it uses none of a list of words about prices,
+  trades, returns or advice, and it is at most 320 characters.
+
+When the server has `EXPLANATION_ANTHROPIC_API_KEY`, `apps/web/src/server/explain.ts` asks `claude-opus-5-5` for the
+same explanation in its own words, from the catalog, as JSON. The answer is shown only when every sentence passes
+`checkSentence`; an answer that fails, a refusal, a timeout or an error shows the template text instead. The
+outcome is kept in memory per version, which never changes. The page says which of the two it shows. Without the
+key, the template text is shown and no request is made; the browser tests run that way.
 
 ## Version history
 

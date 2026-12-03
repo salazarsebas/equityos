@@ -307,3 +307,28 @@ test("badge: the index page shows the badge it embeds, and the badge states the 
   expect(await unverified.text()).toContain("fails check C5");
   expect(errors).toEqual([]);
 });
+
+test("explanation: an index explains its composition in sentences that each name the fields they state", async ({
+  page,
+}) => {
+  const errors = collectErrors(page);
+  await openIndexFromLanding(page);
+  await page.getByRole("link", { name: "Explanation", exact: true }).click();
+  await expect(page).toHaveURL(/#explanation-heading$/);
+  const section = page.getByRole("region", { name: "Explanation" });
+  await expect(section.getByText("Generated analysis")).toBeVisible();
+  // No model key is configured in the test servers: the template text is shown, and no request leaves the server.
+  await expect(section.getByText("Written by fixed templates from the published spec")).toBeVisible();
+  const sentences = section.getByRole("listitem");
+  await expect(sentences.first()).toContainText(
+    `Version 2 of ${INDEX_NAME} holds 5 constituents with fixed target weights.`,
+  );
+  await expect(sentences.first()).toContainText("From: Version, Name, Number of constituents, Weighting");
+  await expect(sentences.last()).toContainText(
+    "Compared with version 1: constituents added 1, removed 0, weights changed 1, other rule changes 3.",
+  );
+  await expect(section).toContainText("It states no prices and is not advice.");
+  await expect(section).not.toContainText("$");
+  await expect(section.getByText(/^Data: the spec of version 2 and of version 1, published/)).toBeVisible();
+  expect(errors).toEqual([]);
+});
