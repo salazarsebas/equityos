@@ -18,6 +18,12 @@ const routes: readonly string[] = [
   `/indexes/${DIVERSIFIED}/versions/1`,
   `/indexes/${MISMATCHED_ID}`,
   "/indexes/single-asset-fdc98c0f",
+  `/indexes/${DIVERSIFIED}/diff`,
+  `/indexes/${DIVERSIFIED}/diff?from=2&to=1`,
+  `/indexes/${MISMATCHED_ID}/diff`,
+  "/indexes/compare",
+  `/indexes/compare?a=${DIVERSIFIED}&b=large-technology-equal-a4abb1bd`,
+  `/indexes/compare?a=${DIVERSIFIED}&b=${MISMATCHED_ID}`,
   "/assets",
   "/assets?view=all",
   "/studio",
@@ -36,7 +42,7 @@ const routes: readonly string[] = [
   `${EMPTY_REGISTRY_ORIGIN}/indexes`,
 ];
 
-const widths = [320, 375, 768, 1280] as const;
+const widths = [320, 375, 768, 1280, 1440] as const;
 const touchWidths = [320, 375] as const;
 const themes = ["light", "dark"] as const;
 type Theme = (typeof themes)[number];

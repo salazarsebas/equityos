@@ -167,6 +167,15 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
   a mocked wallet, a blocked plan, the jurisdiction gate), keyboard-only runs of publish and execute with a check of
   the focus indicator at every stop, and screenshot baselines of six pages at 375, 768 and 1440 px in both themes,
   rendered on Linux with `bun run test:visual:update`. `docs/development/testing.md` describes them.
+- Version diff at `/indexes/{identifier}/diff?from=&to=`: any two versions of an index compared from their verified
+  specs, with every constituent added, removed or reweighted and every other methodology field that differs. The
+  version history links each version to the comparison with the one before it.
+- Index comparison at `/indexes/compare?a=&b=`: the latest versions of two verified indexes side by side, with the
+  shared and distinct constituents, the difference of each target weight and their overlap.
+- Embeddable verification badge at `/indexes/{identifier}/badge.svg`: an SVG that states the index id, its latest
+  version and whether it passes every check, read from the registry on each load. An index that cannot be read, or
+  is not found, gets a badge that says so and claims nothing. The index page shows the badge with copyable Markdown
+  and HTML.
 
 ### Changed
 

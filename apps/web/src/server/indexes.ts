@@ -100,3 +100,65 @@ export async function loadIndexProfile(
   if (recent.status !== "ok") return recent.status === "registry_not_deployed" ? recent : { status: "index_not_found" };
   return { status: "ok", index, version: selected.version, history: recent.versions };
 }
+
+export type VersionPairLookup =
+  | {
+      readonly status: "ok";
+      readonly index: IndexSummary;
+      readonly from: IndexVersionView;
+      readonly to: IndexVersionView;
+      /** The most recent versions, as in `IndexProfile.history`, to choose another pair from. */
+      readonly history: readonly IndexVersionView[];
+    }
+  | RegistryNotDeployed
+  | { readonly status: "invalid_identifier" | "index_not_found" | "version_not_found" };
+
+/**
+ * Resolves an identifier and loads two of its versions, for a comparison.
+ *
+ * @param from the earlier side. Defaults to the version before `to`, or to `to` itself when it is version 1.
+ * @param to the later side. Defaults to the latest version.
+ */
+export async function loadVersionPair(
+  reader: RegistryReader,
+  identifier: string,
+  from?: number,
+  to?: number,
+): Promise<VersionPairLookup> {
+  const found = await reader.getIndex(identifier);
+  if (found.status !== "ok") return found;
+  const { index } = found;
+  const { indexId, latestVersion } = index.head;
+  const toNumber = to ?? latestVersion;
+  const fromNumber = from ?? Math.max(1, toNumber - 1);
+  const valid = (n: number) => Number.isSafeInteger(n) && n >= 1 && n <= latestVersion;
+  if (!valid(toNumber) || !valid(fromNumber)) return { status: "version_not_found" };
+  const read = (n: number) =>
+    n === latestVersion
+      ? Promise.resolve({ status: "ok" as const, version: index.latest })
+      : reader.getVersion(indexId, n);
+  const [fromRead, toRead, recent] = await Promise.all([
+    read(fromNumber),
+    read(toNumber),
+    reader.listVersions(indexId, { offset: Math.max(0, latestVersion - MAX_PAGE_SIZE), limit: MAX_PAGE_SIZE }),
+  ]);
+  if (fromRead.status !== "ok") return fromRead;
+  if (toRead.status !== "ok") return toRead;
+  if (recent.status !== "ok") return recent.status === "registry_not_deployed" ? recent : { status: "index_not_found" };
+  return { status: "ok", index, from: fromRead.version, to: toRead.version, history: recent.versions };
+}
+
+export type IndexChoicesLookup =
+  | { readonly status: "ok"; readonly total: number; readonly indexes: readonly IndexSummary[] }
+  | RegistryNotDeployed;
+
+/** The most recently created indexes, at most `MAX_PAGE_SIZE`, newest first: the choices of a comparison. */
+export async function loadIndexChoices(reader: RegistryReader): Promise<IndexChoicesLookup> {
+  const count = await reader.listIndexes({ limit: 1 });
+  if (count.status !== "ok") return count;
+  if (count.total === 0) return { status: "ok", total: 0, indexes: [] };
+  const offset = Math.max(0, count.total - MAX_PAGE_SIZE);
+  const listed = await reader.listIndexes({ offset, limit: count.total - offset });
+  if (listed.status !== "ok") return listed;
+  return { status: "ok", total: listed.total, indexes: [...listed.indexes].reverse() };
+}

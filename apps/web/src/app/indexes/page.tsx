@@ -167,7 +167,7 @@ export default async function IndexesPage({ searchParams }: PageProps<"/indexes"
       <p className="mt-2 max-w-measure text-md text-secondary">
         An index is a published methodology: a fixed list of tokenized stocks, their target weights and a rebalance
         rule. It is not a fund and holds no assets. Every version listed here is checked against what the registry
-        stores onchain.
+        stores onchain. <Link href="/indexes/compare">Compare two indexes</Link>
       </p>
       <div className="mt-6">
         <Explorer sort={sort} page={requested} />

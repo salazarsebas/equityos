@@ -24,4 +24,6 @@ export const NON_SITEMAP_PAGES: Readonly<Record<string, string>> = {
   "/dev/components": "internal component reference, disallowed in robots.txt",
   "/indexes/[identifier]": "listed per index from the registry",
   "/indexes/[identifier]/versions/[version]": "a past version: the canonical URL of an index is its latest version",
+  "/indexes/[identifier]/diff": "a comparison of two versions chosen by the visitor, marked noindex",
+  "/indexes/compare": "a comparison of two indexes chosen by the visitor, marked noindex",
 };
