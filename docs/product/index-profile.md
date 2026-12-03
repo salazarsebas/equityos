@@ -1,8 +1,9 @@
 # Index profile and verification
 
 What the index pages of the web app show, and what each verification check means for someone reading them. The
-pages are `/indexes` (the explorer), `/indexes/{identifier}` (the latest version of one index) and
-`/indexes/{identifier}/versions/{n}` (one version). The data behind them is described in the
+pages are `/indexes` (the explorer), `/indexes/{identifier}` (the latest version of one index),
+`/indexes/{identifier}/versions/{n}` (one version), `/indexes/{identifier}/diff` (two versions compared) and
+`/indexes/compare` (two indexes compared). The data behind them is described in the
 [Indexes API](../api/indexes.md).
 
 ## What an index is
@@ -38,13 +39,15 @@ One version of one index, in a fixed order:
    [portfolio page](portfolio.md) with the index, and the version when it is not the latest, filled in. When
    the connected wallet is the creator and the index is not deprecated, it also links to "Publish a new
    version", the [Studio](index-studio.md#a-new-version-of-an-existing-index) with the index loaded. The link
-   is added in the browser, so the page itself is the same for every visitor.
+   is added in the browser, so the page itself is the same for every visitor. A verified version also links to
+   "Compare with another index".
 2. **Key facts.** Number of constituents, largest weight, rebalance rule, date of the last publication.
 3. **Composition.** Every constituent with its target weight, its reference price and its status now.
 4. **Verification.** The panel described below.
-5. **Methodology.** The rules of the spec in plain language.
-6. **Version history.** Every recent version with what it changed.
-7. **Performance.** A statement that none is shown.
+5. **Embeddable badge.** The [verification badge](#verification-badge) with Markdown and HTML to copy.
+6. **Methodology.** The rules of the spec in plain language.
+7. **Version history.** Every recent version with what it changed.
+8. **Performance.** A statement that none is shown.
 
 The name, the description, the composition and the methodology come from the spec, and are shown only when the
 version passes every check. For a version that fails one, the page shows the failed check first and nothing
@@ -151,6 +154,55 @@ Each row compares a version with the one before it. The comparison is computed f
 `diffSpecs` in `apps/web/src/lib/indexes/diff.ts`: constituents added and removed, weights changed, and each
 rule that changed. A version is not compared when it, or the one before it, fails verification. The table lists
 the 50 most recent versions.
+
+Each compared row links to the version diff with the one before it, and the section links to the diff of any
+two versions.
+
+## Version diff
+
+`/indexes/{identifier}/diff?from={n}&to={m}` compares two versions of one index. Without parameters it compares
+the latest version with the one before it. The page shows:
+
+- a summary in the same phrases as the version history;
+- every token of either version, marked added, removed, reweighted or unchanged, with both target weights and
+  their difference in percentage points, computed by `weightChanges`;
+- every other field of the spec whose value differs, with both values, computed by `fieldChanges`: chain, name,
+  slug, description, weighting, weight bounds, the price feed of each token, drift threshold, minimum interval
+  and parent.
+
+Two versions are compared only when both pass every check. Otherwise the page names the version that fails and
+shows nothing parsed from it. A pair of identical version numbers says there is nothing to compare. Both
+functions are in `apps/web/src/lib/indexes/diff.ts`.
+
+## Index comparison
+
+`/indexes/compare?a={identifier}&b={identifier}` puts the latest versions of two indexes side by side. The
+choices are the indexes whose latest version passes verification, among the 50 created most recently; any
+identifier can be given in the URL. The page shows the number of shared constituents, the number held by only
+one index, and the overlap: the sum, over the shared constituents, of the smaller of the two target weights,
+100% for identical weights and 0% for two indexes with no token in common. The table lists every token with its
+weight in each index and the difference, second minus first, in percentage points. `compareCompositions` in
+`apps/web/src/lib/indexes/compare.ts` computes it. When the latest version of either index fails verification,
+nothing is compared.
+
+## Verification badge
+
+`/indexes/{identifier}/badge.svg` is an SVG image for a README or a website. It is read from the registry each
+time it loads and describes the latest version of the index:
+
+| State                                 | Badge text                                      |
+| ------------------------------------- | ----------------------------------------------- |
+| The latest version passes every check | `verified on <chain> · v<version> · <index id>` |
+| The latest version fails a check      | `fails check <check> · v<version> · <index id>` |
+| The identifier names no index         | `not found`                                     |
+| The registry is not deployed          | `registry not deployed`                         |
+| The registry read fails               | `cannot be read now`                            |
+
+Only the first state claims verification, and it is the only one cached, for 10 seconds, the cache of the
+registry heads. Every state is answered with an image and status 200, so an embed never shows a broken image,
+and the state is repeated in the `X-EquityOS-Badge-State` header. The full statement, with the whole index id, is
+the title and accessible name of the image. The index page shows the badge with the Markdown and HTML that embed
+it linked to the page.
 
 ## Performance
 

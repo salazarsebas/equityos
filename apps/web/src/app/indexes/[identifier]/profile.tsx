@@ -22,11 +22,13 @@ import { CHECK_MEANINGS } from "@/lib/indexes/checks";
 import { formatDuration, formatPoints, largestWeightBps, weightingLabel } from "@/lib/indexes/methodology";
 import { site } from "@/lib/site";
 import { indexStructuredData } from "@/lib/structured-data";
+import { badgeStateOf } from "@/server/badge";
 import { type IndexProfile, loadIndexProfile } from "@/server/indexes";
 import { getMarketData } from "@/server/market";
 import { type Composition as CompositionKind, getRegistryReader, type IndexVersionView } from "@/server/registry";
 import { RegistryNotDeployedState, RegistryNotice } from "../registry-states";
 import { Composition, CompositionSkeleton, CurrentStatus, type SnapshotResult } from "./composition";
+import { BadgeEmbed } from "./badge-embed";
 import { NewVersionSlot } from "./new-version-slot";
 import { Methodology, Performance, VersionHistory } from "./sections";
 import { VerificationPanel } from "./verification-panel";
@@ -133,6 +135,14 @@ function Header({ profile, name }: { profile: IndexProfile; name: string }) {
             href={`/portfolio?${new URLSearchParams({ index: index.identifier, ...(superseded ? { version: String(view.version) } : {}) })}`}
           >
             Compare a wallet with this index
+          </Link>
+        ) : null}
+        {view.conformant ? (
+          <Link
+            className="pointer-coarse:inline-flex pointer-coarse:min-h-11 pointer-coarse:items-center"
+            href={`/indexes/compare?${new URLSearchParams({ a: index.identifier })}`}
+          >
+            Compare with another index
           </Link>
         ) : null}
         {deprecatedAt === null ? <NewVersionSlot identifier={index.identifier} creator={creator} /> : null}
@@ -329,6 +339,13 @@ export async function IndexProfilePage({ identifier, version }: { identifier: st
             <p className="text-secondary">Not evaluated: this version has no verified composition to check.</p>
           )
         }
+      />
+
+      <BadgeEmbed
+        identifier={index.identifier}
+        state={badgeStateOf(index)}
+        latestVersion={index.head.latestVersion}
+        shown={view.version}
       />
 
       {view.conformant ? <Methodology spec={view.spec} /> : null}

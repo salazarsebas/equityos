@@ -209,3 +209,101 @@ test.describe("from a restricted region", () => {
     expect(requests).toEqual([]);
   });
 });
+
+test("version diff: from the version history of an index to the changes between two of its versions", async ({
+  page,
+}) => {
+  const errors = collectErrors(page);
+  await openIndexFromLanding(page);
+  const versions = page.getByRole("region", { name: "Version history" });
+  await versions.getByRole("link", { name: "Compare with version 1" }).click();
+  await expect(page).toHaveURL(/\/indexes\/diversified-equity-d622e2a5\/diff\?from=1&to=2$/);
+  await expect(page.getByRole("heading", { level: 1, name: `${INDEX_NAME}: version 1 to version 2` })).toBeVisible();
+  await expect(page.getByRole("list", { name: "Changes" }).getByRole("listitem")).toHaveText([
+    "1 constituent added",
+    "1 weight changed",
+    "Weighting changed from equal to fixed",
+    "Maximum weight changed from none to 25.00%",
+    "Description changed",
+  ]);
+  const weights = page.getByRole("region", { name: "Constituents of version 1 and version 2" });
+  await expect(weights.locator('tr[data-kind="added"]')).toHaveCount(1);
+  await expect(weights.locator('tr[data-kind="reweighted"]')).toHaveCount(1);
+  await expect(weights.locator('tr[data-kind="reweighted"]')).toContainText("−15.00 pp");
+  await expect(page.getByRole("region", { name: "Fields that differ" }).getByRole("rowheader")).toHaveText([
+    "Description",
+    "Weighting",
+    "Maximum weight",
+  ]);
+
+  // The picker swaps the sides, and the page keeps working without a typed URL.
+  const picker = page.getByRole("form", { name: "Versions to compare" });
+  await picker.getByLabel("From version").selectOption("v2");
+  await picker.getByLabel("To version").selectOption("v1");
+  await picker.getByRole("button", { name: "Compare" }).click();
+  await expect(page).toHaveURL(/diff\?from=2&to=1$/);
+  await expect(page.getByRole("list", { name: "Changes" }).getByRole("listitem").first()).toHaveText(
+    "1 constituent removed",
+  );
+  await page.getByRole("link", { name: "Version 1", exact: true }).click();
+  await expect(page).toHaveURL(/\/versions\/1$/);
+  expect(errors).toEqual([]);
+});
+
+test("compare: from an index to another index, side by side with the difference of each weight", async ({ page }) => {
+  const errors = collectErrors(page);
+  await openIndexFromLanding(page);
+  await page.getByRole("link", { name: "Compare with another index" }).click();
+  await expect(page).toHaveURL(/\/indexes\/compare\?a=diversified-equity-d622e2a5$/);
+  const picker = page.getByRole("form", { name: "Indexes to compare" });
+  await expect(picker.getByLabel("First index")).toHaveValue("diversified-equity-d622e2a5");
+  // An index that fails verification is not offered.
+  await expect(picker.getByLabel("Second index").getByRole("option", { name: /Unverified/ })).toHaveCount(0);
+  await picker.getByLabel("Second index").selectOption({ label: "Large Technology Equal Weight" });
+  await picker.getByRole("button", { name: "Compare" }).click();
+  await expect(page).toHaveURL(/\/indexes\/compare\?a=diversified-equity-d622e2a5&b=large-technology/);
+  const table = page.getByRole("region", { name: `${INDEX_NAME} and Large Technology Equal Weight` });
+  await expect(table.getByRole("rowheader")).toHaveText([
+    "AAPLc",
+    "AMZNc",
+    "TSLAc",
+    "NVDAc",
+    "MSTRc",
+    "GOOGLc",
+    "METAc",
+    "MSFTc",
+  ]);
+  await expect(table.getByRole("row", { name: /AAPLc/ }).getByRole("cell").first()).toHaveText("Both");
+  await expect(table.getByRole("row", { name: /AAPLc/ })).toContainText("25.00%20.00%−5.00 pp");
+  await expect(table.getByRole("row", { name: /GOOGLc/ })).toContainText("Second only-not held20.00%+20.00 pp");
+  // Overlap: the smaller weight of each shared constituent, 20.00% of AAPLc and 15.00% of AMZNc.
+  const stats = page.getByRole("definition");
+  await expect(stats).toContainText(["2", "35.00%", "3", "3"]);
+  await page.getByRole("link", { name: "Large Technology Equal Weight" }).first().click();
+  await expect(page.getByRole("heading", { level: 1, name: "Large Technology Equal Weight" })).toBeVisible();
+  expect(errors).toEqual([]);
+});
+
+test("badge: the index page shows the badge it embeds, and the badge states the verified version", async ({
+  page,
+  request,
+}) => {
+  const errors = collectErrors(page);
+  await openIndexFromLanding(page);
+  const section = page.getByRole("region", { name: "Embeddable badge" });
+  const image = section.getByRole("img", { name: /verification status/ });
+  await expect(image).toBeVisible();
+  await expect.poll(() => image.evaluate((element: HTMLImageElement) => element.naturalWidth)).toBeGreaterThan(0);
+  const markdown = section.getByRole("figure").filter({ hasText: "Markdown" });
+  await expect(markdown).toContainText("/indexes/diversified-equity-d622e2a5/badge.svg");
+  await expect(section.getByRole("button", { name: "Copy badge HTML" })).toBeVisible();
+
+  const badge = await request.get((await image.getAttribute("src")) ?? "");
+  expect(badge.headers()["content-type"]).toBe("image/svg+xml; charset=utf-8");
+  expect(await badge.text()).toContain("verified on Local development chain · v2 · 0xd622e2a5");
+  const unverified = await request.get(
+    "/indexes/0x50f8aacd30bddc6f9e0fbca1501526b2ac01106e626678eab50a7867eb94d759/badge.svg",
+  );
+  expect(await unverified.text()).toContain("fails check C5");
+  expect(errors).toEqual([]);
+});

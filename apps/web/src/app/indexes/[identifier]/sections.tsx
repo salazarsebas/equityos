@@ -66,6 +66,11 @@ function changesOf(version: IndexVersionView, previous: IndexVersionView | undef
   return changes.length === 0 ? ["Same methodology, published again"] : changes;
 }
 
+/** Whether a version and the one before it both pass verification, so that their specs can be compared. */
+function comparable(version: IndexVersionView, previous: IndexVersionView | undefined): boolean {
+  return version.version > 1 && previous !== undefined && version.conformant && previous.conformant;
+}
+
 type VersionHistoryProps = {
   identifier: string;
   /** Versions in ascending order: the most recent ones when the index has more than the history holds. */
@@ -78,7 +83,13 @@ type VersionHistoryProps = {
 
 /** Every recent version of the index, newest first, with what each changed and a link to it. */
 export function VersionHistory({ identifier, history, total, shown }: VersionHistoryProps) {
-  const rows = history.map((version, i) => ({ version, changes: changesOf(version, history[i - 1]) })).reverse();
+  const rows = history
+    .map((version, i) => ({
+      version,
+      changes: changesOf(version, history[i - 1]),
+      linked: comparable(version, history[i - 1]),
+    }))
+    .reverse();
   return (
     <section aria-labelledby="versions-heading">
       <h2 id="versions-heading" className="text-lg font-medium">
@@ -87,6 +98,12 @@ export function VersionHistory({ identifier, history, total, shown }: VersionHis
       <p className="mt-1 max-w-measure text-secondary">
         A published version never changes. A new version is a new methodology with its own hash, and earlier versions
         stay readable. Changes are computed by comparing the two specs.
+        {total > 1 ? (
+          <>
+            {" "}
+            <Link href={`/indexes/${identifier}/diff`}>Compare any two versions</Link>
+          </>
+        ) : null}
       </p>
       <div className="mt-3">
         <Table label="Versions">
@@ -112,7 +129,7 @@ export function VersionHistory({ identifier, history, total, shown }: VersionHis
             </TableRow>
           </TableHead>
           <TableBody>
-            {rows.map(({ version, changes }) => (
+            {rows.map(({ version, changes, linked }) => (
               <TableRow key={version.version} aria-current={version.version === shown ? "true" : undefined}>
                 <TableRowHeader>
                   <Link href={`/indexes/${identifier}/versions/${version.version}`}>v{version.version}</Link>
@@ -136,11 +153,21 @@ export function VersionHistory({ identifier, history, total, shown }: VersionHis
                   {changes === null ? (
                     <Missing />
                   ) : (
-                    <ul className="flex min-w-64 flex-col whitespace-normal">
-                      {changes.map((change) => (
-                        <li key={change}>{change}</li>
-                      ))}
-                    </ul>
+                    <>
+                      <ul className="flex min-w-64 flex-col whitespace-normal">
+                        {changes.map((change) => (
+                          <li key={change}>{change}</li>
+                        ))}
+                      </ul>
+                      {linked ? (
+                        <Link
+                          href={`/indexes/${identifier}/diff?from=${version.version - 1}&to=${version.version}`}
+                          className="text-sm"
+                        >
+                          Compare with version {version.version - 1}
+                        </Link>
+                      ) : null}
+                    </>
                   )}
                 </TableCell>
                 <TableCell>
