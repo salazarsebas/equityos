@@ -15,13 +15,14 @@ calculator, and whoever follows an index holds the tokens in their own wallet. I
 
 ## Status
 
-Live on Base mainnet. The contracts are deployed on Base mainnet (chain 8453) from block 68,906,842, and their source is
-verified on Sourcify with an exact match:
+Live on Base mainnet at [equityos.acachete.xyz](https://equityos.acachete.xyz). The contracts are deployed on Base
+mainnet (chain 8453) from block 68,906,842, and their source is verified on Basescan and on Sourcify with an exact
+match:
 
-| Contract        | Address                                      |
-| --------------- | -------------------------------------------- |
-| `IndexRegistry` | `0x4BD4D49A9C88f75FB97674488E23A7Fa59F9506c` |
-| `RebalanceLog`  | `0x593449aeF0Efc05528D3BC7bE9eb8d99e39AA41c` |
+| Contract        | Address                                                                                                                      |
+| --------------- | ---------------------------------------------------------------------------------------------------------------------------- |
+| `IndexRegistry` | [`0x4BD4D49A9C88f75FB97674488E23A7Fa59F9506c`](https://basescan.org/address/0x4BD4D49A9C88f75FB97674488E23A7Fa59F9506c#code) |
+| `RebalanceLog`  | [`0x593449aeF0Efc05528D3BC7bE9eb8d99e39AA41c`](https://basescan.org/address/0x593449aeF0Efc05528D3BC7bE9eb8d99e39AA41c#code) |
 
 Three seed indexes are published there. The contracts are not deployed on Base Sepolia. See
 [docs/development/deployment.md](docs/development/deployment.md).
