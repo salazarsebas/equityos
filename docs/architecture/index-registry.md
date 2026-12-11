@@ -258,5 +258,7 @@ bytecode, compiler metadata included, so they are tied to a commit.
 There is no proxy pattern. Neither contract has an owner or an initializer, so the identity of the deployer does
 not matter: anyone who deploys the same bytecode gets the same contract at the same address.
 
-Neither contract is deployed on a live network yet. Commands for a local deployment are in
+Both contracts are deployed on Base mainnet (chain 8453) from block 68,906,842, at `IndexRegistry`
+`0x4BD4D49A9C88f75FB97674488E23A7Fa59F9506c` and `RebalanceLog` `0x593449aeF0Efc05528D3BC7bE9eb8d99e39AA41c`, with
+their source verified on Basescan and on Sourcify. Commands for a local deployment are in
 [contracts/README.md](../../contracts/README.md).
