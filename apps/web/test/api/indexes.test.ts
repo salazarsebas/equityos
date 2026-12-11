@@ -7,8 +7,7 @@ import {
   indexHandler,
   indexVersionHandler,
 } from "../../src/server/api/indexes";
-import { resolveRegistryConfig } from "../../src/server/registry/config";
-import { createRegistryReader, type RegistryReader } from "../../src/server/registry/reader";
+import type { RegistryReader } from "../../src/server/registry/reader";
 import { TOKENS } from "../market/support";
 import { buildSpec, FakeChain, REGISTRY } from "../registry/support";
 import {
@@ -17,6 +16,8 @@ import {
   fixtureService,
   get,
   identifierContext,
+  NOT_DEPLOYED_CHAIN_ID,
+  notDeployedRegistry,
   RECORDED_AT,
   recordedRegistry,
   supplyOf,
@@ -139,7 +140,7 @@ describe("GET /api/v1/indexes", () => {
 });
 
 describe("a chain without the registry", () => {
-  const base = createRegistryReader({ config: resolveRegistryConfig({}) });
+  const base = notDeployedRegistry();
 
   test("every index endpoint answers 409 registry_not_deployed, never an empty list", async () => {
     const shared = options(base);
@@ -156,7 +157,7 @@ describe("a chain without the registry", () => {
         error: {
           code: "registry_not_deployed",
           message: "The index registry is not deployed on the configured chain.",
-          details: { chainId: 8453, registry: REGISTRY, reason: "not_configured" },
+          details: { chainId: NOT_DEPLOYED_CHAIN_ID, registry: REGISTRY, reason: "not_configured" },
         },
       });
     }

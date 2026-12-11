@@ -1,12 +1,20 @@
 import { describe, expect, test } from "bun:test";
 import { statusHandler } from "../../src/server/api/status";
-import { resolveRegistryConfig } from "../../src/server/registry/config";
-import { createRegistryReader, type RegistryReader } from "../../src/server/registry/reader";
+import type { RegistryReader } from "../../src/server/registry/reader";
 import { FakeChain } from "../registry/support";
-import { body, fakeRegistry, fixtureService, get, RECORDED_AT, recordedRegistry } from "./support";
+import {
+  body,
+  fakeRegistry,
+  fixtureService,
+  get,
+  NOT_DEPLOYED_CHAIN_ID,
+  notDeployedRegistry,
+  RECORDED_AT,
+  recordedRegistry,
+} from "./support";
 
-/** Base mainnet, where no deployment is recorded: the reader answers without a client. */
-const baseRegistry = createRegistryReader({ config: resolveRegistryConfig({}) });
+/** Base Sepolia, where no deployment is recorded: the reader answers without a client. */
+const baseRegistry = notDeployedRegistry();
 
 function handler(
   service = fixtureService(),
@@ -62,7 +70,7 @@ describe("GET /api/v1/status", () => {
           error: null,
         },
         registry: {
-          chainId: 8453,
+          chainId: NOT_DEPLOYED_CHAIN_ID,
           address: "0x4bd4d49a9c88f75fb97674488e23a7fa59f9506c",
           mode: "live",
           deployed: false,

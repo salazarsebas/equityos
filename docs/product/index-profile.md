@@ -27,8 +27,9 @@ The page distinguishes these states:
 | An index fails verification                 | Its row, with "Fails C5" and without name, weighting or weights            |
 | Recorded or local data                      | A notice above the table saying so                                         |
 
-The registry is not deployed on Base mainnet or Base Sepolia, so on those networks the first state is what a
-visitor sees. Indexes exist only on a [local chain](../development/local-chain.md).
+The registry is deployed on Base mainnet, where the seed indexes are published. It is not deployed on Base Sepolia,
+so there the first state is what a visitor sees. A [local chain](../development/local-chain.md) holds the example
+indexes of the local seed.
 
 ## The profile
 

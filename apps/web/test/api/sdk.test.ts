@@ -23,6 +23,7 @@ import { API_ERROR_CODES } from "../../src/server/api/errors";
 import { openApiDocument, type Schema } from "../../src/server/api/openapi";
 import { EXAMPLES_FILE, type RecordedExample, type RecordedExamples, recordApiExamples } from "./examples";
 import { FIXTURE_ORIGIN, type FixtureRegistry, fixtureServer } from "./fixture-server";
+import { NOT_DEPLOYED_CHAIN_ID } from "./support";
 
 const { schemas } = openApiDocument.components;
 
@@ -281,7 +282,7 @@ describe("the recorded examples", () => {
       expect(error).toMatchObject({ status: example.status, code: body.error.code });
       if (body.error.code === "registry_not_deployed") {
         expect(error).toBeInstanceOf(RegistryNotDeployedError);
-        expect(error).toMatchObject({ chainId: 8453, reason: "not_configured" });
+        expect(error).toMatchObject({ chainId: NOT_DEPLOYED_CHAIN_ID, reason: "not_configured" });
       }
     });
   }

@@ -154,18 +154,22 @@ test("execution is stated as not available, from the status of this release", as
   if (status.data.executionUnavailableReason === "not_released") {
     await expect(holder).toContainText("Executing trades is not available on this site yet.");
   }
-  await expect(page.getByRole("region", { name: "What it is not" })).toContainText("Not on Base mainnet yet");
+  await expect(page.getByRole("region", { name: "What it is not" })).toContainText(
+    "The registry was deployed on Base mainnet at block 68,906,842.",
+  );
 });
 
 test("where the registry is not deployed, the page says so and the commands use shell variables", async ({ page }) => {
   const errors = collectErrors(page);
   await page.goto(`${NOT_DEPLOYED_ORIGIN}/`);
   const live = page.getByRole("region", { name: "Current state, with its sources" });
-  await expect(live).toContainText("The index registry is not deployed on Base yet, so no index is published there.");
-  await expect(live).toContainText("deployment map of @equityos/contracts-abi for Base (chain id 8453)");
+  await expect(live).toContainText(
+    "The index registry is not deployed on Base Sepolia yet, so no index is published there.",
+  );
+  await expect(live).toContainText("deployment map of @equityos/contracts-abi for Base Sepolia (chain id 84532)");
   await expect(stat(live, "Published indexes")).toHaveCount(0);
   const verify = page.getByRole("region", { name: "Verify it yourself" });
-  await expect(verify.locator("pre").first()).toContainText("$INDEX_ID $VERSION --rpc-url https://mainnet.base.org");
+  await expect(verify.locator("pre").first()).toContainText("$INDEX_ID $VERSION --rpc-url https://sepolia.base.org");
   expect(errors).toEqual([]);
 });
 

@@ -24,7 +24,10 @@ describe("execution networks", () => {
         router: KYBERSWAP_ROUTER,
         executor: KYBERSWAP_EXECUTOR,
         usdc: EXECUTION_USDC,
-        rebalanceLog: null,
+        rebalanceLog: {
+          address: DEPLOYMENTS[8453].rebalanceLog.toLowerCase() as Address,
+          registry: DEPLOYMENTS[8453].registry.toLowerCase() as Address,
+        },
       },
     ]);
     expect(executionNetwork(LOCAL_CHAIN_ID, { NODE_ENV: "production" })).toBeNull();
@@ -52,16 +55,28 @@ describe("planAttestation", () => {
       code: "0x60",
     });
     expect(plan.status).toBe("included");
+    const base = executionNetwork(8453, { NODE_ENV: "production" });
+    if (base === null) throw new Error("no base network");
+    const baseRegistry = DEPLOYMENTS[8453].registry.toLowerCase() as Address;
+    expect(
+      planAttestation({ network: base, registry: { chainId: 8453, address: baseRegistry }, index, code: "0x60" })
+        .status,
+    ).toBe("included");
+    expect(rebalanceLogToRead(base)).toBe(DEPLOYMENTS[8453].rebalanceLog.toLowerCase() as Address);
     expect(rebalanceLogToRead(local)).toBe(DEPLOYMENTS[LOCAL_CHAIN_ID].rebalanceLog.toLowerCase() as Address);
   });
 
   test("is omitted, with the reason, everywhere else", () => {
     const base = executionNetwork(8453, { NODE_ENV: "production" });
     if (base === null) throw new Error("no base network");
-    expect(rebalanceLogToRead(base)).toBeNull();
+    // A network whose map records no RebalanceLog: nothing is read and no call is built.
+    const notDeployed = { ...base, rebalanceLog: null };
+    expect(rebalanceLogToRead(notDeployed)).toBeNull();
     const at = (chainId: number, address: Address, code: `0x${string}` | undefined | null) =>
       planAttestation({ network: chainId === 8453 ? base : local, registry: { chainId, address }, index, code });
-    expect(at(8453, registry, "0x60")).toEqual({ status: "omitted", reason: "not_deployed" });
+    expect(
+      planAttestation({ network: notDeployed, registry: { chainId: 8453, address: registry }, index, code: "0x60" }),
+    ).toEqual({ status: "omitted", reason: "not_deployed" });
     expect(
       planAttestation({ network: local, registry: { chainId: 8453, address: registry }, index, code: "0x60" }),
     ).toEqual({ status: "omitted", reason: "registry_elsewhere" });

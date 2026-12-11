@@ -13,9 +13,8 @@ import { networkHandler } from "../../src/server/api/network";
 import { openApiDocument, operationOf, type Schema } from "../../src/server/api/openapi";
 import { portfolioHandler, portfolioPlanHandler } from "../../src/server/api/portfolio";
 import { statusHandler } from "../../src/server/api/status";
-import { resolveRegistryConfig } from "../../src/server/registry/config";
 import { RegistryUpstreamError } from "../../src/server/registry/errors";
-import { createRegistryReader, type RegistryReader } from "../../src/server/registry/reader";
+import type { RegistryReader } from "../../src/server/registry/reader";
 import { TOKENS } from "../market/support";
 import { constructedRead, recordedNetwork, stubNetwork } from "../network/support";
 import { buildSpec, FakeChain } from "../registry/support";
@@ -26,6 +25,7 @@ import {
   fixtureService,
   get,
   identifierContext,
+  notDeployedRegistry,
   RECORDED_AT,
   recordedRegistry,
   versionContext,
@@ -45,9 +45,9 @@ function registryOptions(registry: RegistryReader = recordedRegistry(), service 
   };
 }
 
-/** Base mainnet, where the registry is not deployed. */
+/** Base Sepolia, where the registry is not deployed. */
 function notDeployed() {
-  return registryOptions(createRegistryReader({ config: resolveRegistryConfig({}) }));
+  return registryOptions(notDeployedRegistry());
 }
 
 /** A registry whose endpoint fails every call. */

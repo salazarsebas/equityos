@@ -1,5 +1,10 @@
 import { expect, type Page, test } from "@playwright/test";
-import { installMockWallet } from "./wallet-support";
+import { installMockWallet, mockBaseRpc } from "./wallet-support";
+
+/** The Studio reads the registry code on Base mainnet: answer it in the browser, so no test reaches a network. */
+test.beforeEach(async ({ page }) => {
+  await mockBaseRpc(page, {});
+});
 
 /** Records every Content-Security-Policy violation the page reports, from the first script on. */
 async function watchViolations(page: Page): Promise<() => Promise<string[]>> {

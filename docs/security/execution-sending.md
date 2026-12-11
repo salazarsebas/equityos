@@ -167,8 +167,9 @@ offered.
 no token. It is included only where the deployment map of `@equityos/contracts-abi` records a deployment
 (`deployBlock` not `null`), the code at the address is read and present, and the index was read from the same
 chain and registry the log validates against: on a mismatch the log would revert, or name another index with the
-same id, and in an atomic batch that would revert the swaps too. Today the map records no deployment on Base, so
-on Base mainnet the attestation is omitted and the review says why.
+same id, and in an atomic batch that would revert the swaps too. The map records the Base mainnet deployment from
+block 68,906,842, so on Base mainnet the attestation is included for an index read from that registry once the code
+at the log address is read and present; otherwise it is omitted and the review says why.
 
 Its arguments are the index id and version of the comparison on the page, never the plan's: a plan that names
 another index or version is refused (`index_mismatch`), and the review shows the index id.

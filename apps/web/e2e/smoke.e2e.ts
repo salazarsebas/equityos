@@ -1,4 +1,10 @@
 import { expect, type Page, test } from "@playwright/test";
+import { mockBaseRpc } from "./wallet-support";
+
+/** The Studio reads the registry code on Base mainnet: answer it in the browser, so no test reaches a network. */
+test.beforeEach(async ({ page }) => {
+  await mockBaseRpc(page, {});
+});
 
 const routes = [
   "/",

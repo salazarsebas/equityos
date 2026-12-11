@@ -1,4 +1,5 @@
-import type { Page } from "@playwright/test";
+import { BASE_MAINNET_CHAIN_ID, DEPLOYMENTS } from "@equityos/contracts-abi";
+import type { BrowserContext, Page } from "@playwright/test";
 import { type Address, decodeFunctionData, encodeFunctionResult, type Hex, multicall3Abi, parseAbi } from "viem";
 import { REFERENCE_FEEDS } from "../src/lib/market/feeds";
 
@@ -251,6 +252,16 @@ const BLOCK_NUMBER = "0x3abe17e";
 /** USDC on Base mainnet, lowercase: 6 decimals. Every other token in these tests has 8. */
 const USDC_TOKEN = "0x833589fcd6edb6e08f4c7c32d4f71b54bda02913";
 
+/** The contracts the deployment map records on Base mainnet, lowercase: the mock reports code at each. */
+const DEPLOYED_CONTRACTS = new Set(
+  [DEPLOYMENTS[BASE_MAINNET_CHAIN_ID].registry, DEPLOYMENTS[BASE_MAINNET_CHAIN_ID].rebalanceLog].map((address) =>
+    address.toLowerCase(),
+  ),
+);
+
+/** Stand-in runtime code. The browser only checks that code is present, never what it is. */
+const STAND_IN_CODE = "0x6080604052";
+
 interface RpcRequest {
   readonly id: number;
   readonly method: string;
@@ -263,12 +274,13 @@ interface RpcRequest {
  * lowercase token address to base units, and a token that is not in it has a zero balance. The execution review's
  * reads are answered too: `decimals()` (6 for USDC, 8 for any other token), and the pinned feeds, which answer
  * their description and `options.prices` with a round a minute before the latest block, whose timestamp is
- * `options.blockTimestamp`.
+ * `options.blockTimestamp`. `eth_getCode` reports code at the `IndexRegistry` and `RebalanceLog` addresses the
+ * deployment map records on Base mainnet, and none anywhere else.
  *
  * @returns the methods that were requested, in order
  */
 export async function mockBaseRpc(
-  page: Page,
+  page: Page | BrowserContext,
   balances: Readonly<Record<string, bigint>>,
   options: {
     /** Timestamp of the latest block, Unix seconds. */
@@ -295,6 +307,10 @@ export async function mockBaseRpc(
         gasUsed: "0x0",
         transactions: [],
       };
+    }
+    if (method === "eth_getCode") {
+      const [address] = params as [string];
+      return DEPLOYED_CONTRACTS.has(address.toLowerCase()) ? STAND_IN_CODE : "0x";
     }
     if (method !== "eth_call") throw new Error(`Unexpected JSON-RPC method in a test: ${method}`);
     const [{ data }] = params as [{ data: Hex }];

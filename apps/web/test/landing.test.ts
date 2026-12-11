@@ -57,8 +57,8 @@ describe("asset universe of the landing page", () => {
 });
 
 describe("registry of the landing page", () => {
-  test("on Base mainnet it is not deployed, from the deployment map", async () => {
-    const reader = createRegistryReader({ config: resolveRegistryConfig({}) });
+  test("on Base Sepolia it is not deployed, from the deployment map", async () => {
+    const reader = createRegistryReader({ config: resolveRegistryConfig({ EQUITYOS_CHAIN_ID: "84532" }) });
     expect(
       await loadRegistry(
         () => reader,
@@ -66,7 +66,7 @@ describe("registry of the landing page", () => {
       ),
     ).toEqual({
       status: "not_deployed",
-      chainId: 8453,
+      chainId: 84532,
       address: INDEX_REGISTRY_ADDRESS,
       reason: "not_configured",
       readAt: 1_000,

@@ -2,8 +2,8 @@
 
 How to run the contracts on a local Anvil node, publish example indexes and point the web app at them.
 
-The registry is not deployed on Base mainnet or Base Sepolia, so a local chain is the only place where the
-registry reader returns indexes. See [Registry reader](../architecture/registry-reader.md) for what the app
+The registry is deployed on Base mainnet and not on Base Sepolia. A local chain is where indexes can be published
+and read without spending real ETH. See [Registry reader](../architecture/registry-reader.md) for what the app
 reports on a chain without the registry.
 
 ## Prerequisites

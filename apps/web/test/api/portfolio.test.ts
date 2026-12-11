@@ -8,10 +8,18 @@ import {
   portfolioPlanHandler,
 } from "../../src/server/api/portfolio";
 import type { MarketData } from "../../src/server/market";
-import { resolveRegistryConfig } from "../../src/server/registry/config";
-import { createRegistryReader, type RegistryReader } from "../../src/server/registry/reader";
+import type { RegistryReader } from "../../src/server/registry/reader";
 import { TOKENS } from "../market/support";
-import { body, fixtureService, get, pausedTransfers, RECORDED_AT, recordedRegistry } from "./support";
+import {
+  body,
+  fixtureService,
+  get,
+  NOT_DEPLOYED_CHAIN_ID,
+  notDeployedRegistry,
+  pausedTransfers,
+  RECORDED_AT,
+  recordedRegistry,
+} from "./support";
 
 const INDEX = "diversified-equity-d622e2a5";
 const MISMATCHED = "0x50f8aacd30bddc6f9e0fbca1501526b2ac01106e626678eab50a7867eb94d759";
@@ -175,12 +183,12 @@ describe("GET /api/v1/portfolio", () => {
   });
 
   test("a chain without the registry answers 409 registry_not_deployed", async () => {
-    const base = createRegistryReader({ config: resolveRegistryConfig({}) });
+    const base = notDeployedRegistry();
     const { response, error } = await portfolio(`address=${ABOVE}&index=${INDEX}`, options(base));
     expect(response.status).toBe(409);
     expect(error).toMatchObject({
       code: "registry_not_deployed",
-      details: { chainId: 8453, reason: "not_configured" },
+      details: { chainId: NOT_DEPLOYED_CHAIN_ID, reason: "not_configured" },
     });
   });
 

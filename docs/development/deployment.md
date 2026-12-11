@@ -1,8 +1,9 @@
 # Deployment
 
 How to deploy the contracts to Base Sepolia and Base mainnet, publish the seed indexes and deploy the web app to
-Vercel, as a sequence of checked commands. Nothing on this page has been run against a live network yet: the
-contracts are not deployed on any live chain, and the deployment map records none.
+Vercel, as a sequence of checked commands. The contracts were deployed on Base mainnet and the seed indexes published
+there on 2026-12-11, from block 68,906,842, and the deployment map records that block. Base Sepolia is not deployed,
+and its entry in the map stays `null`.
 
 Every command was checked against Foundry 1.5.1 (`forge --version`: `1.5.1-stable`, commit `b0a9dd9c`) and its
 `--help` output. The whole sequence was rehearsed on a local Anvil fork of Base Sepolia, as described in
@@ -206,8 +207,8 @@ entry, from `null` to the deployment block as a `bigint`:
 What proves the map right:
 
 - `packages/contracts-abi/test/deployments.test.ts`, in CI: the addresses, the runtime code hashes and the chain ids
-  equal the constants of `contracts/script/Deploy.s.sol`; a recorded block is positive; Base mainnet is never
-  recorded without Base Sepolia.
+  equal the constants of `contracts/script/Deploy.s.sol`; a recorded block is positive; Base mainnet records block
+  68,906,842.
 - `test_ExpectedConstantsMatchTheBuild`, in CI: those constants are the build of the commit.
 - `apps/web/test/registry/live.test.ts`, by hand, because CI does not reach live networks: on each live chain, code
   at both addresses exactly when a block is recorded, with the expected code hashes, and the head at or past the
@@ -219,11 +220,13 @@ What proves the map right:
     bun test test/registry/live.test.ts
   ```
 
-The same pull request updates what states that nothing is deployed, which then becomes false: the status in
-`README.md` and `contracts/README.md`, and the tests that assert it. For Base Sepolia these are the "real map" case
-of `apps/web/test/studio/publish.test.ts` and the Base Sepolia notice in `apps/web/e2e/studio.e2e.ts`. For Base
-mainnet also the not-deployed case of `apps/web/test/registry/config.test.ts`, and the second server of
-`apps/web/playwright.config.ts`, which relies on Base mainnet having no registry to stay offline.
+The same pull request updates what states that the chain is not deployed, which then becomes false: the status in
+`README.md` and `contracts/README.md`, and the tests that assert it. Base mainnet is recorded, so the tests that need
+a chain without a registry use Base Sepolia from the real map, or a map or configuration they inject. Recording
+Base Sepolia makes these false too: the "real map" case of `apps/web/test/studio/publish.test.ts`, the Base Sepolia
+notice and review in `apps/web/e2e/studio.e2e.ts`, `notDeployedConfig` in `apps/web/test/api/support.ts`, the
+not-deployed cases of `apps/web/test/registry/config.test.ts` and `reader.test.ts`, and the second server of
+`apps/web/playwright.config.ts`, which relies on Base Sepolia having no registry to stay offline.
 
 ## 6. Seed the indexes
 

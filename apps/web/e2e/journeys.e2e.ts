@@ -3,13 +3,18 @@ import { buildBlockedPlan } from "./execution-plans";
 import { ACCOUNT, answerPlan, CHAIN_TIME, fairPrices, readyPlan } from "./execution-support";
 import { installMockWallet, mockBaseRpc, TEST_ACCOUNT } from "./wallet-support";
 
+/** The Studio reads the registry code on Base mainnet: answer it in the browser, so no test reaches a network. */
+test.beforeEach(async ({ page }) => {
+  await mockBaseRpc(page, {});
+});
+
 /**
  * Journeys: each one starts where a visitor starts and moves by the links and controls a visitor uses, never by
  * typing a URL, until the final state. The feature tests next to this file check each page in depth; these check
  * that the pages lead to each other.
  *
- * Covered here: verify an index, read the drift of a wallet and a plan, publish (up to the network check, the only
- * step this build without a chain can reach), publish a new version as the creator, execute with a mocked wallet,
+ * Covered here: verify an index, read the drift of a wallet and a plan, publish (up to the wallet, the only step
+ * this build without a chain can reach), publish a new version as the creator, execute with a mocked wallet,
  * a blocked plan, and the jurisdiction gate. Sending a transaction for real is covered against a local chain in
  * `e2e-chain`.
  */
@@ -90,7 +95,7 @@ test("drift: from an index to a wallet compared with it, then a buy-only plan wi
   expect(errors).toEqual([]);
 });
 
-test("publish: from the landing page to the review, which names the network check that blocks sending", async ({
+test("publish: from the landing page to the review, which finds the registry on Base and asks for a wallet", async ({
   page,
 }) => {
   const errors = collectErrors(page);
@@ -104,9 +109,9 @@ test("publish: from the landing page to the review, which names the network chec
   await page.getByRole("button", { name: "Review and publish" }).click();
   await expect(page.getByRole("heading", { name: "Review and publish" })).toBeVisible();
   await expect(page.getByText("createIndex(salt, spec, tokens, weightsBps)")).toBeVisible();
-  await expect(
-    page.getByRole("list", { name: "Preconditions" }).getByRole("listitem").filter({ hasText: "Registry on Base" }),
-  ).toHaveAttribute("data-state", "blocked");
+  const checks = page.getByRole("list", { name: "Preconditions" }).getByRole("listitem");
+  await expect(checks.filter({ hasText: "Registry on Base" })).toHaveAttribute("data-state", "done");
+  await expect(page.getByRole("button", { name: "Connect wallet to publish" })).toBeVisible();
   await page.getByRole("button", { name: "Back to the editor" }).click();
   await expect(page.getByLabel("Name", { exact: true })).toHaveValue("Chips and Platforms");
   expect(errors).toEqual([]);

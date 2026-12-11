@@ -95,8 +95,8 @@ wallet, and they run only when the review opens, when the plan changes or when t
   message text is never rendered. A plain revert reason is the one exception: it is text the contract chose,
   so it is shown only as quoted text, apart from the app's sentences, labelled as reported by the wallet or
   node, stripped of control and direction characters and capped at 200 characters.
-- **Mainnet is gated twice.** By the deployment map, which today records no deployment on Base, and by the
-  acknowledgement.
+- **Mainnet is gated twice.** By the deployment map, which records the Base mainnet deployment from block
+  68,906,842, and by the acknowledgement.
 
 ## Reusable parts
 

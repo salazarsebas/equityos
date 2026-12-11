@@ -13,8 +13,9 @@ network. Long values and lists are cut where marked.
 
 ## The registry may not be deployed
 
-**The registry is not deployed on Base mainnet or Base Sepolia.** A server configured for one of those chains
-answers every endpoint of this page with 409 and the code `registry_not_deployed`:
+**The registry is deployed on Base mainnet and not on Base Sepolia.** A server configured for Base Sepolia, or for
+any chain the deployment map records no deployment on, answers every endpoint of this page with 409 and the code
+`registry_not_deployed`:
 
 ```sh
 curl -i "http://localhost:3000/api/v1/indexes"
@@ -31,7 +32,7 @@ cache-control: no-store
     "code": "registry_not_deployed",
     "message": "The index registry is not deployed on the configured chain.",
     "details": {
-      "chainId": 8453,
+      "chainId": 84532,
       "registry": "0x4bd4d49a9c88f75fb97674488e23a7fa59f9506c",
       "reason": "not_configured"
     }

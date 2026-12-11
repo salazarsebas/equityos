@@ -45,12 +45,18 @@ async function resolve(reader: RegistryReader, identifier: string): Promise<Inde
 const NOT_JSON = new TextEncoder().encode("not a spec");
 
 describe("a chain without the registry", () => {
-  test.each([BASE_MAINNET_CHAIN_ID, BASE_SEPOLIA_CHAIN_ID])(
-    "chain %d has no deploy block, so every read is registry_not_deployed and no request is made",
-    async (chainId) => {
+  test.each([
+    // Base Sepolia, from the real map. Base mainnet, from a configuration whose map records no deploy block.
+    { chainId: BASE_SEPOLIA_CHAIN_ID, recorded: true },
+    { chainId: BASE_MAINNET_CHAIN_ID, recorded: false },
+  ])(
+    "chain $chainId has no deploy block, so every read is registry_not_deployed and no request is made",
+    async ({ chainId, recorded }) => {
       const chain = new FakeChain({ chainId });
       chain.createIndex(buildSpec());
-      const config = resolveRegistryConfig({ EQUITYOS_CHAIN_ID: String(chainId) });
+      const resolved = resolveRegistryConfig({ EQUITYOS_CHAIN_ID: String(chainId) });
+      const config = recorded ? resolved : { ...resolved, deployment: { ...resolved.deployment, deployBlock: null } };
+      expect(config.deployment.deployBlock).toBeNull();
       const reader = createRegistryReader({ config, client: chain.client() });
       const absent = {
         status: "registry_not_deployed",
@@ -67,9 +73,10 @@ describe("a chain without the registry", () => {
     },
   );
 
-  test("the default production environment, without any RPC endpoint, is registry_not_deployed", async () => {
-    const reader = createRegistryReader({ config: resolveRegistryConfig({ NODE_ENV: "production" }) });
-    expect(await reader.listIndexes()).toMatchObject({ status: "registry_not_deployed", chainId: 8453 });
+  test("Base Sepolia in production, without any RPC endpoint, is registry_not_deployed", async () => {
+    const env = { NODE_ENV: "production", EQUITYOS_CHAIN_ID: String(BASE_SEPOLIA_CHAIN_ID) };
+    const reader = createRegistryReader({ config: resolveRegistryConfig(env) });
+    expect(await reader.listIndexes()).toMatchObject({ status: "registry_not_deployed", chainId: 84_532 });
     expect(await reader.getEvents()).toMatchObject({ status: "registry_not_deployed", reason: "not_configured" });
   });
 

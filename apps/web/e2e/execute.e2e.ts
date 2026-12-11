@@ -57,7 +57,8 @@ test.describe("execution review", () => {
     await expect(review).toContainText(
       "Index id 0xd622e2a5c14a9c3da33be82cea76e20adeaf4a26ca46413ee21307d2c850d610, version 2",
     );
-    await expect(review).toContainText("The rebalance log is not deployed on this network");
+    // The log is deployed on Base mainnet, but the index was read from the registry of the local chain.
+    await expect(review).toContainText("The index was read from a registry on another network");
     await expect(review.getByRole("region", { name: "Expected balances at minimum amounts out" })).toContainText(
       "466.905",
     );
