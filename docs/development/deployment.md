@@ -312,6 +312,7 @@ needs a new deployment.
 | Variable                               | Required                              | Used by                                                                      | Visibility |
 | -------------------------------------- | ------------------------------------- | ---------------------------------------------------------------------------- | ---------- |
 | `BASE_RPC_URL`                         | Yes                                   | Server: market data, and the registry on Base mainnet                        | Secret     |
+| `BASE_REGISTRY_RPC_URL`                | No                                    | Server: the registry on Base mainnet, instead of `BASE_RPC_URL`              | Secret     |
 | `EQUITYOS_CHAIN_ID`                    | Preview: `84532`. Production: unset   | Server: the chain the registry is read from (default 8453)                   | Public     |
 | `EQUITYOS_RPC_URL`                     | When `EQUITYOS_CHAIN_ID` is `84532`   | Server: the Base Sepolia registry reads                                      | Secret     |
 | `EQUITYOS_REQUIRE_REGISTRY`            | `true` once the map records the chain | Server start: refuses to serve when the map records no registry on the chain | Public     |

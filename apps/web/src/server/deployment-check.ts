@@ -4,6 +4,7 @@ import { resolveBaseRpcUrl } from "./market/config";
 import { REPLAY_VARIABLE } from "./market/replay";
 import { EXCLUDED_ACCOUNTS_VARIABLE, parseExcludedAccounts } from "./network/exclusions";
 import { resolveChainId, resolveRegistryRpcUrl } from "./registry/config";
+import { RegistryConfigurationError } from "./registry/errors";
 import { REGISTRY_REPLAY_VARIABLE } from "./registry/replay";
 
 /**
@@ -21,6 +22,7 @@ export interface DeploymentEnvironment {
   readonly MARKET_REPLAY_DIR?: string | undefined;
   readonly REGISTRY_REPLAY_DIR?: string | undefined;
   readonly BASE_RPC_URL?: string | undefined;
+  readonly BASE_REGISTRY_RPC_URL?: string | undefined;
   readonly EQUITYOS_CHAIN_ID?: string | undefined;
   readonly EQUITYOS_RPC_URL?: string | undefined;
   readonly EQUITYOS_REQUIRE_REGISTRY?: string | undefined;
@@ -136,9 +138,11 @@ export function checkDeploymentConfiguration(
   if (chainId !== null && chainId !== LOCAL_CHAIN_ID) {
     try {
       resolveRegistryRpcUrl(chainId, production);
-    } catch {
-      // Base mainnet is read through BASE_RPC_URL, already reported above.
-      if (!problems.some(({ variable }) => variable === "BASE_RPC_URL")) {
+    } catch (error) {
+      if (error instanceof RegistryConfigurationError && error.variable === "BASE_REGISTRY_RPC_URL") {
+        add("BASE_REGISTRY_RPC_URL", "is not an http or https URL");
+      } else if (!problems.some(({ variable }) => variable === "BASE_RPC_URL")) {
+        // Otherwise Base mainnet is read through BASE_RPC_URL, already reported above.
         add("EQUITYOS_RPC_URL", `is required for chain ${chainId} and is not set or not an http or https URL`);
       }
     }

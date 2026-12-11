@@ -76,6 +76,8 @@ describe("checkDeploymentConfiguration", () => {
 
   test("refuses unusable URLs", () => {
     expect(variables({ ...COMPLETE, BASE_RPC_URL: "wss://base-rpc.example" })).toEqual(["BASE_RPC_URL"]);
+    expect(variables({ ...COMPLETE, BASE_REGISTRY_RPC_URL: "wss://logs.example" })).toEqual(["BASE_REGISTRY_RPC_URL"]);
+    expect(variables({ ...COMPLETE, BASE_REGISTRY_RPC_URL: "https://logs.example" })).toEqual([]);
     expect(variables({ ...COMPLETE, NEXT_PUBLIC_BASE_RPC_URL: "not a url" })).toEqual(["NEXT_PUBLIC_BASE_RPC_URL"]);
     for (const site of ["http://equityos.example", "https://equityos.example/app", "https://equityos.example/?a=1"]) {
       expect(variables({ ...COMPLETE, NEXT_PUBLIC_SITE_URL: site })).toEqual(["NEXT_PUBLIC_SITE_URL"]);

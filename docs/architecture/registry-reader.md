@@ -70,11 +70,16 @@ a deploy block.
 
 ### RPC endpoint
 
-| Chain | Variable           | When unset                                                                |
-| ----- | ------------------ | ------------------------------------------------------------------------- |
-| 8453  | `BASE_RPC_URL`     | Public endpoint outside production, `missing_configuration` in production |
-| 84532 | `EQUITYOS_RPC_URL` | Public endpoint outside production, `missing_configuration` in production |
-| 31337 | `EQUITYOS_RPC_URL` | `http://127.0.0.1:8545`                                                   |
+| Chain | Variable                                     | When unset                                                                |
+| ----- | -------------------------------------------- | ------------------------------------------------------------------------- |
+| 8453  | `BASE_REGISTRY_RPC_URL`, else `BASE_RPC_URL` | Public endpoint outside production, `missing_configuration` in production |
+| 84532 | `EQUITYOS_RPC_URL`                           | Public endpoint outside production, `missing_configuration` in production |
+| 31337 | `EQUITYOS_RPC_URL`                           | `http://127.0.0.1:8545`                                                   |
+
+`BASE_REGISTRY_RPC_URL` separates the registry reads on Base mainnet from the market data reads. The event scan
+calls `eth_getLogs` over ranges of `EQUITYOS_LOG_CHUNK_BLOCKS` blocks, and some provider plans cap that range far
+lower (10 blocks on a free Alchemy plan) while serving every other call: the scan then needs an endpoint that
+accepts its range.
 
 The endpoint is resolved when the first request is about to be made. Market data is always read from Base
 mainnet through `BASE_RPC_URL`, whatever `EQUITYOS_CHAIN_ID` is.
