@@ -1,0 +1,73 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg viewBox="0 0 960 912" width="960" height="912" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="rebalance-flow-title rebalance-flow-desc">
+<title id="rebalance-flow-title">Rebalancing from your own wallet</title>
+<desc id="rebalance-flow-desc">The portfolio page compares an address with an index at reference prices, asks the server for an executable plan built from aggregator quotes and pre-trade checks with a simulation, verifies every call again in the browser, and asks the user's wallet to sign the approvals, swaps and the RebalanceLog attestation, as one atomic batch or one transaction at a time, with the ERC-8021 builder code suffix.</desc>
+<defs><marker id="rebalance-flow-arrow" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0, 8 3, 0 6" fill="#6e6e65"/></marker><marker id="rebalance-flow-arrow-accent" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0, 8 3, 0 6" fill="#1d3fbf"/></marker><marker id="rebalance-flow-arrow-start" markerWidth="8" markerHeight="6" refX="1" refY="3" orient="auto"><polygon points="8 0, 0 3, 8 6" fill="#6e6e65"/></marker><marker id="rebalance-flow-arrow-accent-start" markerWidth="8" markerHeight="6" refX="1" refY="3" orient="auto"><polygon points="8 0, 0 3, 8 6" fill="#1d3fbf"/></marker></defs>
+<rect width="100%" height="100%" fill="#fafaf7"/>
+<line x1="110" y1="92" x2="110" y2="888" stroke="#d9d9d2" stroke-width="1" stroke-dasharray="3 4"/>
+<line x1="360" y1="92" x2="360" y2="888" stroke="#d9d9d2" stroke-width="1" stroke-dasharray="3 4"/>
+<line x1="610" y1="92" x2="610" y2="888" stroke="#d9d9d2" stroke-width="1" stroke-dasharray="3 4"/>
+<line x1="850" y1="92" x2="850" y2="888" stroke="#d9d9d2" stroke-width="1" stroke-dasharray="3 4"/>
+<rect x="20" y="40" width="180" height="52" rx="6" fill="#e8ecfb" stroke="#1d3fbf" stroke-width="1.2"/>
+<text x="110" y="63.5" fill="#1d3fbf" font-size="13" font-weight="600" font-family="'IBM Plex Sans', 'Helvetica Neue', Helvetica, Arial, system-ui, sans-serif" text-anchor="middle">You</text>
+<text x="110" y="79.5" fill="#55554d" font-size="11.5" font-family="'IBM Plex Sans', 'Helvetica Neue', Helvetica, Arial, system-ui, sans-serif" text-anchor="middle">your wallet, your keys</text>
+<rect x="270" y="40" width="180" height="52" rx="6" fill="#ffffff" stroke="#6e6e65" stroke-width="0.8"/>
+<text x="360" y="63.5" fill="#171714" font-size="13" font-weight="600" font-family="'IBM Plex Sans', 'Helvetica Neue', Helvetica, Arial, system-ui, sans-serif" text-anchor="middle">Web app</text>
+<text x="360" y="79.5" fill="#55554d" font-size="11.5" font-family="'IBM Plex Sans', 'Helvetica Neue', Helvetica, Arial, system-ui, sans-serif" text-anchor="middle">portfolio page, in the browser</text>
+<rect x="520" y="40" width="180" height="52" rx="6" fill="#ffffff" stroke="#6e6e65" stroke-width="0.8"/>
+<text x="610" y="63.5" fill="#171714" font-size="13" font-weight="600" font-family="'IBM Plex Sans', 'Helvetica Neue', Helvetica, Arial, system-ui, sans-serif" text-anchor="middle">EquityOS server</text>
+<text x="610" y="79.5" fill="#55554d" font-size="11.5" font-family="'IBM Plex Sans', 'Helvetica Neue', Helvetica, Arial, system-ui, sans-serif" text-anchor="middle">reads and computes only</text>
+<rect x="760" y="40" width="180" height="52" rx="6" fill="#ffffff" stroke="#6e6e65" stroke-width="0.8"/>
+<text x="850" y="63.5" fill="#171714" font-size="13" font-weight="600" font-family="'IBM Plex Sans', 'Helvetica Neue', Helvetica, Arial, system-ui, sans-serif" text-anchor="middle">Base mainnet</text>
+<text x="850" y="79.5" fill="#55554d" font-size="11.5" font-family="'IBM Plex Sans', 'Helvetica Neue', Helvetica, Arial, system-ui, sans-serif" text-anchor="middle">tokens, feeds, contracts</text>
+<rect x="18" y="118" width="292.8" height="20" fill="#fafaf7"/>
+<text x="24" y="132" fill="#6e6e65" font-size="10" font-family="'IBM Plex Mono', ui-monospace, 'SF Mono', Menlo, Consolas, monospace" letter-spacing="1.2">01</text>
+<text x="56" y="132" fill="#171714" font-size="11.5" font-weight="600" font-family="'IBM Plex Sans', 'Helvetica Neue', Helvetica, Arial, system-ui, sans-serif">Compare and plan, at reference prices</text>
+<path d="M364 160 L606 160" fill="none" stroke="#6e6e65" stroke-width="1.1" marker-end="url(#rebalance-flow-arrow)"/>
+<text x="485" y="154" fill="#55554d" font-size="10.5" font-family="'IBM Plex Mono', ui-monospace, 'SF Mono', Menlo, Consolas, monospace" text-anchor="middle">GET /portfolio, /portfolio/plan</text>
+<path d="M614 194 L846 194" fill="none" stroke="#6e6e65" stroke-width="1.1" stroke-dasharray="4 3" marker-end="url(#rebalance-flow-arrow)"/>
+<text x="730" y="188" fill="#55554d" font-size="10.5" font-family="'IBM Plex Mono', ui-monospace, 'SF Mono', Menlo, Consolas, monospace" text-anchor="middle">balances, feeds, registry at one block</text>
+<path d="M606 228 L364 228" fill="none" stroke="#6e6e65" stroke-width="1.1" marker-end="url(#rebalance-flow-arrow)"/>
+<text x="485" y="222" fill="#55554d" font-size="10.5" font-family="'IBM Plex Mono', ui-monospace, 'SF Mono', Menlo, Consolas, monospace" text-anchor="middle">drift per constituent, legs to trade</text>
+<rect x="18" y="252" width="497.6" height="20" fill="#fafaf7"/>
+<text x="24" y="266" fill="#6e6e65" font-size="10" font-family="'IBM Plex Mono', ui-monospace, 'SF Mono', Menlo, Consolas, monospace" letter-spacing="1.2">02</text>
+<text x="56" y="266" fill="#171714" font-size="11.5" font-weight="600" font-family="'IBM Plex Sans', 'Helvetica Neue', Helvetica, Arial, system-ui, sans-serif">Prepare an executable plan (owner only, where execution is available)</text>
+<path d="M364 294 L606 294" fill="none" stroke="#6e6e65" stroke-width="1.1" marker-end="url(#rebalance-flow-arrow)"/>
+<text x="485" y="288" fill="#55554d" font-size="10.5" font-family="'IBM Plex Mono', ui-monospace, 'SF Mono', Menlo, Consolas, monospace" text-anchor="middle">POST /portfolio/execution-plan</text>
+<rect x="465" y="316" width="330" height="96" rx="6" fill="#ffffff" stroke="#6e6e65" stroke-width="0.8"/>
+<text x="479" y="338" fill="#171714" font-size="13" font-weight="600" font-family="'IBM Plex Sans', 'Helvetica Neue', Helvetica, Arial, system-ui, sans-serif" text-anchor="start">Quotes and pre-trade checks</text>
+<text x="479" y="354" fill="#55554d" font-size="11.5" font-family="'IBM Plex Sans', 'Helvetica Neue', Helvetica, Arial, system-ui, sans-serif" text-anchor="start">Aggregator quotes; calldata decoded and verified</text>
+<text x="479" y="370" fill="#55554d" font-size="11.5" font-family="'IBM Plex Sans', 'Helvetica Neue', Helvetica, Arial, system-ui, sans-serif" text-anchor="start">Pause, transfer policy, multiplier window, balance,</text>
+<text x="479" y="386" fill="#55554d" font-size="11.5" font-family="'IBM Plex Sans', 'Helvetica Neue', Helvetica, Arial, system-ui, sans-serif" text-anchor="start">allowance, price deviation: one read at one block</text>
+<text x="479" y="402" fill="#55554d" font-size="11.5" font-family="'IBM Plex Sans', 'Helvetica Neue', Helvetica, Arial, system-ui, sans-serif" text-anchor="start">Calls simulated at that block; planHash and expiry</text>
+<path d="M606 434 L364 434" fill="none" stroke="#6e6e65" stroke-width="1.1" marker-end="url(#rebalance-flow-arrow)"/>
+<text x="485" y="428" fill="#55554d" font-size="10.5" font-family="'IBM Plex Mono', ui-monospace, 'SF Mono', Menlo, Consolas, monospace" text-anchor="middle">ready plan, or blocked with every check</text>
+<rect x="18" y="458" width="190.4" height="20" fill="#fafaf7"/>
+<text x="24" y="472" fill="#6e6e65" font-size="10" font-family="'IBM Plex Mono', ui-monospace, 'SF Mono', Menlo, Consolas, monospace" letter-spacing="1.2">03</text>
+<text x="56" y="472" fill="#171714" font-size="11.5" font-weight="600" font-family="'IBM Plex Sans', 'Helvetica Neue', Helvetica, Arial, system-ui, sans-serif">Review in the browser</text>
+<rect x="210" y="488" width="300" height="80" rx="6" fill="#ffffff" stroke="#6e6e65" stroke-width="0.8"/>
+<text x="224" y="510" fill="#171714" font-size="13" font-weight="600" font-family="'IBM Plex Sans', 'Helvetica Neue', Helvetica, Arial, system-ui, sans-serif" text-anchor="start">Verified again, here</text>
+<text x="224" y="526" fill="#55554d" font-size="11.5" font-family="'IBM Plex Sans', 'Helvetica Neue', Helvetica, Arial, system-ui, sans-serif" text-anchor="start">Each call decoded and checked by the browser</text>
+<text x="224" y="542" fill="#55554d" font-size="11.5" font-family="'IBM Plex Sans', 'Helvetica Neue', Helvetica, Arial, system-ui, sans-serif" text-anchor="start">Token decimals and feeds read by the browser</text>
+<text x="224" y="558" fill="#55554d" font-size="11.5" font-family="'IBM Plex Sans', 'Helvetica Neue', Helvetica, Arial, system-ui, sans-serif" text-anchor="start">Every warning acknowledged by you</text>
+<rect x="18" y="580" width="177.60000000000002" height="20" fill="#fafaf7"/>
+<text x="24" y="594" fill="#6e6e65" font-size="10" font-family="'IBM Plex Mono', ui-monospace, 'SF Mono', Menlo, Consolas, monospace" letter-spacing="1.2">04</text>
+<text x="56" y="594" fill="#171714" font-size="11.5" font-weight="600" font-family="'IBM Plex Sans', 'Helvetica Neue', Helvetica, Arial, system-ui, sans-serif">Sign in your wallet</text>
+<path d="M356 622 L114 622" fill="none" stroke="#1d3fbf" stroke-width="1.4" marker-end="url(#rebalance-flow-arrow-accent)"/>
+<text x="235" y="616" fill="#1d3fbf" font-size="10.5" font-family="'IBM Plex Mono', ui-monospace, 'SF Mono', Menlo, Consolas, monospace" text-anchor="middle">sign N calls</text>
+<path d="M114 656 L846 656" fill="none" stroke="#1d3fbf" stroke-width="1.4" marker-end="url(#rebalance-flow-arrow-accent)"/>
+<text x="480" y="650" fill="#1d3fbf" font-size="10.5" font-family="'IBM Plex Mono', ui-monospace, 'SF Mono', Menlo, Consolas, monospace" text-anchor="middle">approve, sell, buy, then recordRebalance</text>
+<rect x="740" y="678" width="200" height="64" rx="6" fill="#e8ecfb" stroke="#1d3fbf" stroke-width="1.2"/>
+<text x="754" y="700" fill="#1d3fbf" font-size="13" font-weight="600" font-family="'IBM Plex Sans', 'Helvetica Neue', Helvetica, Arial, system-ui, sans-serif" text-anchor="start">One atomic batch</text>
+<text x="754" y="716" fill="#55554d" font-size="11.5" font-family="'IBM Plex Sans', 'Helvetica Neue', Helvetica, Arial, system-ui, sans-serif" text-anchor="start">or one transaction at a time</text>
+<text x="754" y="732" fill="#55554d" font-size="11.5" font-family="'IBM Plex Sans', 'Helvetica Neue', Helvetica, Arial, system-ui, sans-serif" text-anchor="start">ERC-8021 suffix attached</text>
+<rect x="740" y="752" width="200" height="64" rx="6" fill="#e6f2ea" stroke="#0b6e3b" stroke-width="1.2"/>
+<text x="754" y="774" fill="#0b6e3b" font-size="13" font-weight="600" font-family="'IBM Plex Sans', 'Helvetica Neue', Helvetica, Arial, system-ui, sans-serif" text-anchor="start">RebalanceLog</text>
+<text x="754" y="790" fill="#55554d" font-size="11.5" font-family="'IBM Plex Sans', 'Helvetica Neue', Helvetica, Arial, system-ui, sans-serif" text-anchor="start">RebalanceRecorded(account,</text>
+<text x="754" y="806" fill="#55554d" font-size="11.5" font-family="'IBM Plex Sans', 'Helvetica Neue', Helvetica, Arial, system-ui, sans-serif" text-anchor="start">indexId, version)</text>
+<rect x="18" y="828" width="88" height="20" fill="#fafaf7"/>
+<text x="24" y="842" fill="#6e6e65" font-size="10" font-family="'IBM Plex Mono', ui-monospace, 'SF Mono', Menlo, Consolas, monospace" letter-spacing="1.2">05</text>
+<text x="56" y="842" fill="#171714" font-size="11.5" font-weight="600" font-family="'IBM Plex Sans', 'Helvetica Neue', Helvetica, Arial, system-ui, sans-serif">After</text>
+<path d="M364 870 L846 870" fill="none" stroke="#6e6e65" stroke-width="1.1" stroke-dasharray="4 3" marker-end="url(#rebalance-flow-arrow)"/>
+<text x="605" y="864" fill="#55554d" font-size="10.5" font-family="'IBM Plex Mono', ui-monospace, 'SF Mono', Menlo, Consolas, monospace" text-anchor="middle">balances read again: drift before and after</text>
+</svg>

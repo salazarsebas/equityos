@@ -1,0 +1,108 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg viewBox="0 0 960 640" width="960" height="640" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="system-architecture-title system-architecture-desc">
+<title id="system-architecture-title">EquityOS system architecture</title>
+<desc id="system-architecture-desc">The web app and the user's wallet in the browser; the Next.js server with the public API, registry reader, market data layer and execution planner; the shared TypeScript packages; the offchain token list and quote APIs; and the contracts, tokens, feeds and router on Base mainnet. The server only reads; every transaction is signed in the user's wallet.</desc>
+<defs><marker id="system-architecture-arrow" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0, 8 3, 0 6" fill="#6e6e65"/></marker><marker id="system-architecture-arrow-accent" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0, 8 3, 0 6" fill="#1d3fbf"/></marker><marker id="system-architecture-arrow-start" markerWidth="8" markerHeight="6" refX="1" refY="3" orient="auto"><polygon points="8 0, 0 3, 8 6" fill="#6e6e65"/></marker><marker id="system-architecture-arrow-accent-start" markerWidth="8" markerHeight="6" refX="1" refY="3" orient="auto"><polygon points="8 0, 0 3, 8 6" fill="#1d3fbf"/></marker></defs>
+<rect width="100%" height="100%" fill="#fafaf7"/>
+<rect x="24" y="36" width="736" height="132" rx="8" fill="#f3f3ef" stroke="#d9d9d2" stroke-width="1"/>
+<rect x="40" y="28" width="66.30000000000001" height="16" rx="2" fill="#fafaf7"/>
+<text x="73.15" y="40" fill="#6e6e65" font-size="10" font-family="'IBM Plex Mono', ui-monospace, 'SF Mono', Menlo, Consolas, monospace" text-anchor="middle" letter-spacing="1.2">BROWSER</text>
+<rect x="40" y="60" width="520" height="92" rx="6" fill="#ffffff" stroke="#6e6e65" stroke-width="0.8"/>
+<text x="54" y="82" fill="#171714" font-size="13" font-weight="600" font-family="'IBM Plex Sans', 'Helvetica Neue', Helvetica, Arial, system-ui, sans-serif" text-anchor="start">Web app</text>
+<text x="54" y="98" fill="#55554d" font-size="11.5" font-family="'IBM Plex Sans', 'Helvetica Neue', Helvetica, Arial, system-ui, sans-serif" text-anchor="start">Explorer, index pages, Studio, Portfolio, Network, Developers</text>
+<text x="54" y="114" fill="#55554d" font-size="11.5" font-family="'IBM Plex Sans', 'Helvetica Neue', Helvetica, Arial, system-ui, sans-serif" text-anchor="start">Verifies every call of a plan again before the wallet sees it</text>
+<text x="54" y="130" fill="#55554d" font-size="11.5" font-family="'IBM Plex Sans', 'Helvetica Neue', Helvetica, Arial, system-ui, sans-serif" text-anchor="start">Every page works without a wallet</text>
+<rect x="580" y="60" width="164" height="92" rx="6" fill="#e8ecfb" stroke="#1d3fbf" stroke-width="1.2"/>
+<text x="594" y="82" fill="#1d3fbf" font-size="13" font-weight="600" font-family="'IBM Plex Sans', 'Helvetica Neue', Helvetica, Arial, system-ui, sans-serif" text-anchor="start">Your wallet</text>
+<text x="594" y="98" fill="#55554d" font-size="11.5" font-family="'IBM Plex Sans', 'Helvetica Neue', Helvetica, Arial, system-ui, sans-serif" text-anchor="start">Holds the keys</text>
+<text x="594" y="114" fill="#55554d" font-size="11.5" font-family="'IBM Plex Sans', 'Helvetica Neue', Helvetica, Arial, system-ui, sans-serif" text-anchor="start">Signs every transaction</text>
+<text x="594" y="130" fill="#55554d" font-size="11.5" font-family="'IBM Plex Sans', 'Helvetica Neue', Helvetica, Arial, system-ui, sans-serif" text-anchor="start">The site never signs</text>
+<rect x="24" y="216" width="736" height="140" rx="8" fill="#f3f3ef" stroke="#d9d9d2" stroke-width="1"/>
+<rect x="40" y="208" width="149.1" height="16" rx="2" fill="#fafaf7"/>
+<text x="114.55" y="220" fill="#6e6e65" font-size="10" font-family="'IBM Plex Mono', ui-monospace, 'SF Mono', Menlo, Consolas, monospace" text-anchor="middle" letter-spacing="1.2">SERVER  ·  APPS/WEB</text>
+<rect x="40" y="240" width="164" height="100" rx="6" fill="#ffffff" stroke="#6e6e65" stroke-width="0.8"/>
+<text x="54" y="262" fill="#171714" font-size="13" font-weight="600" font-family="'IBM Plex Sans', 'Helvetica Neue', Helvetica, Arial, system-ui, sans-serif" text-anchor="start">Public API v1</text>
+<text x="54" y="278" fill="#55554d" font-size="10.5" font-family="'IBM Plex Mono', ui-monospace, 'SF Mono', Menlo, Consolas, monospace" text-anchor="start">/api/v1</text>
+<text x="54" y="294" fill="#55554d" font-size="11.5" font-family="'IBM Plex Sans', 'Helvetica Neue', Helvetica, Arial, system-ui, sans-serif" text-anchor="start">OpenAPI 3.1, no key</text>
+<text x="54" y="310" fill="#55554d" font-size="11.5" font-family="'IBM Plex Sans', 'Helvetica Neue', Helvetica, Arial, system-ui, sans-serif" text-anchor="start">Amounts as decimal</text>
+<text x="54" y="326" fill="#55554d" font-size="11.5" font-family="'IBM Plex Sans', 'Helvetica Neue', Helvetica, Arial, system-ui, sans-serif" text-anchor="start">integer strings</text>
+<rect x="220" y="240" width="164" height="100" rx="6" fill="#ffffff" stroke="#6e6e65" stroke-width="0.8"/>
+<text x="234" y="262" fill="#171714" font-size="13" font-weight="600" font-family="'IBM Plex Sans', 'Helvetica Neue', Helvetica, Arial, system-ui, sans-serif" text-anchor="start">Registry reader</text>
+<text x="234" y="278" fill="#55554d" font-size="11.5" font-family="'IBM Plex Sans', 'Helvetica Neue', Helvetica, Arial, system-ui, sans-serif" text-anchor="start">Event scan, cached</text>
+<text x="234" y="294" fill="#55554d" font-size="11.5" font-family="'IBM Plex Sans', 'Helvetica Neue', Helvetica, Arial, system-ui, sans-serif" text-anchor="start">Reads at one block</text>
+<text x="234" y="310" fill="#55554d" font-size="11.5" font-family="'IBM Plex Sans', 'Helvetica Neue', Helvetica, Arial, system-ui, sans-serif" text-anchor="start">Network metrics</text>
+<rect x="400" y="240" width="164" height="100" rx="6" fill="#ffffff" stroke="#6e6e65" stroke-width="0.8"/>
+<text x="414" y="262" fill="#171714" font-size="13" font-weight="600" font-family="'IBM Plex Sans', 'Helvetica Neue', Helvetica, Arial, system-ui, sans-serif" text-anchor="start">Market data</text>
+<text x="414" y="278" fill="#55554d" font-size="11.5" font-family="'IBM Plex Sans', 'Helvetica Neue', Helvetica, Arial, system-ui, sans-serif" text-anchor="start">Listed tokens</text>
+<text x="414" y="294" fill="#55554d" font-size="11.5" font-family="'IBM Plex Sans', 'Helvetica Neue', Helvetica, Arial, system-ui, sans-serif" text-anchor="start">B20 token state</text>
+<text x="414" y="310" fill="#55554d" font-size="11.5" font-family="'IBM Plex Sans', 'Helvetica Neue', Helvetica, Arial, system-ui, sans-serif" text-anchor="start">Reference prices</text>
+<rect x="580" y="240" width="164" height="100" rx="6" fill="#ffffff" stroke="#6e6e65" stroke-width="0.8"/>
+<text x="594" y="262" fill="#171714" font-size="13" font-weight="600" font-family="'IBM Plex Sans', 'Helvetica Neue', Helvetica, Arial, system-ui, sans-serif" text-anchor="start">Execution planner</text>
+<text x="594" y="278" fill="#55554d" font-size="11.5" font-family="'IBM Plex Sans', 'Helvetica Neue', Helvetica, Arial, system-ui, sans-serif" text-anchor="start">Aggregator quotes</text>
+<text x="594" y="294" fill="#55554d" font-size="11.5" font-family="'IBM Plex Sans', 'Helvetica Neue', Helvetica, Arial, system-ui, sans-serif" text-anchor="start">Pre-trade checks</text>
+<text x="594" y="310" fill="#55554d" font-size="11.5" font-family="'IBM Plex Sans', 'Helvetica Neue', Helvetica, Arial, system-ui, sans-serif" text-anchor="start">Simulation</text>
+<rect x="784" y="36" width="152" height="196" rx="8" fill="#f3f3ef" stroke="#d9d9d2" stroke-width="1"/>
+<rect x="800" y="28" width="73.2" height="16" rx="2" fill="#fafaf7"/>
+<text x="836.6" y="40" fill="#6e6e65" font-size="10" font-family="'IBM Plex Mono', ui-monospace, 'SF Mono', Menlo, Consolas, monospace" text-anchor="middle" letter-spacing="1.2">PACKAGES</text>
+<rect x="796" y="56" width="128" height="50" rx="6" fill="#ffffff" stroke="#6e6e65" stroke-width="0.8"/>
+<text x="810" y="78" fill="#171714" font-size="13" font-weight="600" font-family="'IBM Plex Sans', 'Helvetica Neue', Helvetica, Arial, system-ui, sans-serif" text-anchor="start">core</text>
+<text x="810" y="94" fill="#55554d" font-size="11.5" font-family="'IBM Plex Sans', 'Helvetica Neue', Helvetica, Arial, system-ui, sans-serif" text-anchor="start">Spec, hash, C1-C5</text>
+<rect x="796" y="114" width="128" height="50" rx="6" fill="#ffffff" stroke="#6e6e65" stroke-width="0.8"/>
+<text x="810" y="136" fill="#171714" font-size="13" font-weight="600" font-family="'IBM Plex Sans', 'Helvetica Neue', Helvetica, Arial, system-ui, sans-serif" text-anchor="start">sdk</text>
+<text x="810" y="152" fill="#55554d" font-size="11.5" font-family="'IBM Plex Sans', 'Helvetica Neue', Helvetica, Arial, system-ui, sans-serif" text-anchor="start">Client, verifier</text>
+<rect x="796" y="172" width="128" height="50" rx="6" fill="#ffffff" stroke="#6e6e65" stroke-width="0.8"/>
+<text x="810" y="194" fill="#171714" font-size="13" font-weight="600" font-family="'IBM Plex Sans', 'Helvetica Neue', Helvetica, Arial, system-ui, sans-serif" text-anchor="start">contracts-abi</text>
+<text x="810" y="210" fill="#55554d" font-size="11.5" font-family="'IBM Plex Sans', 'Helvetica Neue', Helvetica, Arial, system-ui, sans-serif" text-anchor="start">ABIs, addresses</text>
+<rect x="784" y="260" width="152" height="156" rx="8" fill="#f3f3ef" stroke="#d9d9d2" stroke-width="1"/>
+<rect x="800" y="252" width="73.2" height="16" rx="2" fill="#fafaf7"/>
+<text x="836.6" y="264" fill="#6e6e65" font-size="10" font-family="'IBM Plex Mono', ui-monospace, 'SF Mono', Menlo, Consolas, monospace" text-anchor="middle" letter-spacing="1.2">OFFCHAIN</text>
+<rect x="796" y="280" width="128" height="56" rx="6" fill="#f3f3ef" stroke="#6e6e65" stroke-width="0.8"/>
+<text x="810" y="302" fill="#171714" font-size="13" font-weight="600" font-family="'IBM Plex Sans', 'Helvetica Neue', Helvetica, Arial, system-ui, sans-serif" text-anchor="start">Coinbase API</text>
+<text x="810" y="318" fill="#55554d" font-size="11.5" font-family="'IBM Plex Sans', 'Helvetica Neue', Helvetica, Arial, system-ui, sans-serif" text-anchor="start">Listed tokens</text>
+<rect x="796" y="344" width="128" height="56" rx="6" fill="#f3f3ef" stroke="#6e6e65" stroke-width="0.8"/>
+<text x="810" y="366" fill="#171714" font-size="13" font-weight="600" font-family="'IBM Plex Sans', 'Helvetica Neue', Helvetica, Arial, system-ui, sans-serif" text-anchor="start">KyberSwap API</text>
+<text x="810" y="382" fill="#55554d" font-size="11.5" font-family="'IBM Plex Sans', 'Helvetica Neue', Helvetica, Arial, system-ui, sans-serif" text-anchor="start">Routes, calldata</text>
+<path d="M744 316 L782 316 L782 372 L796 372" fill="none" stroke="#6e6e65" stroke-width="1.1" stroke-dasharray="4 3" marker-end="url(#system-architecture-arrow)"/>
+<rect x="24" y="472" width="912" height="132" rx="8" fill="#f3f3ef" stroke="#d9d9d2" stroke-width="1"/>
+<rect x="40" y="464" width="100.80000000000001" height="16" rx="2" fill="#fafaf7"/>
+<text x="90.4" y="476" fill="#6e6e65" font-size="10" font-family="'IBM Plex Mono', ui-monospace, 'SF Mono', Menlo, Consolas, monospace" text-anchor="middle" letter-spacing="1.2">BASE MAINNET</text>
+<rect x="40" y="496" width="164" height="92" rx="6" fill="#e8ecfb" stroke="#1d3fbf" stroke-width="1.2"/>
+<text x="54" y="518" fill="#1d3fbf" font-size="13" font-weight="600" font-family="'IBM Plex Sans', 'Helvetica Neue', Helvetica, Arial, system-ui, sans-serif" text-anchor="start">RebalanceLog</text>
+<text x="54" y="534" fill="#55554d" font-size="11.5" font-family="'IBM Plex Sans', 'Helvetica Neue', Helvetica, Arial, system-ui, sans-serif" text-anchor="start">recordRebalance</text>
+<text x="54" y="550" fill="#55554d" font-size="11.5" font-family="'IBM Plex Sans', 'Helvetica Neue', Helvetica, Arial, system-ui, sans-serif" text-anchor="start">One event per call</text>
+<text x="54" y="566" fill="#55554d" font-size="11.5" font-family="'IBM Plex Sans', 'Helvetica Neue', Helvetica, Arial, system-ui, sans-serif" text-anchor="start">Moves no tokens</text>
+<rect x="220" y="496" width="164" height="92" rx="6" fill="#e8ecfb" stroke="#1d3fbf" stroke-width="1.2"/>
+<text x="234" y="518" fill="#1d3fbf" font-size="13" font-weight="600" font-family="'IBM Plex Sans', 'Helvetica Neue', Helvetica, Arial, system-ui, sans-serif" text-anchor="start">IndexRegistry</text>
+<text x="234" y="534" fill="#55554d" font-size="11.5" font-family="'IBM Plex Sans', 'Helvetica Neue', Helvetica, Arial, system-ui, sans-serif" text-anchor="start">Spec bytes and hash</text>
+<text x="234" y="550" fill="#55554d" font-size="11.5" font-family="'IBM Plex Sans', 'Helvetica Neue', Helvetica, Arial, system-ui, sans-serif" text-anchor="start">Append-only versions</text>
+<text x="234" y="566" fill="#55554d" font-size="11.5" font-family="'IBM Plex Sans', 'Helvetica Neue', Helvetica, Arial, system-ui, sans-serif" text-anchor="start">No owner, no upgrade</text>
+<rect x="400" y="496" width="164" height="92" rx="6" fill="#ffffff" stroke="#6e6e65" stroke-width="0.8"/>
+<text x="414" y="518" fill="#171714" font-size="13" font-weight="600" font-family="'IBM Plex Sans', 'Helvetica Neue', Helvetica, Arial, system-ui, sans-serif" text-anchor="start">Tokenized stocks</text>
+<text x="414" y="534" fill="#55554d" font-size="11.5" font-family="'IBM Plex Sans', 'Helvetica Neue', Helvetica, Arial, system-ui, sans-serif" text-anchor="start">B20 tokens, USDC</text>
+<text x="414" y="550" fill="#55554d" font-size="11.5" font-family="'IBM Plex Sans', 'Helvetica Neue', Helvetica, Arial, system-ui, sans-serif" text-anchor="start">Pause and transfer</text>
+<text x="414" y="566" fill="#55554d" font-size="11.5" font-family="'IBM Plex Sans', 'Helvetica Neue', Helvetica, Arial, system-ui, sans-serif" text-anchor="start">policies onchain</text>
+<rect x="580" y="496" width="164" height="92" rx="6" fill="#ffffff" stroke="#6e6e65" stroke-width="0.8"/>
+<text x="594" y="518" fill="#171714" font-size="13" font-weight="600" font-family="'IBM Plex Sans', 'Helvetica Neue', Helvetica, Arial, system-ui, sans-serif" text-anchor="start">Reference feeds</text>
+<text x="594" y="534" fill="#55554d" font-size="11.5" font-family="'IBM Plex Sans', 'Helvetica Neue', Helvetica, Arial, system-ui, sans-serif" text-anchor="start">Chainlink tokenized</text>
+<text x="594" y="550" fill="#55554d" font-size="11.5" font-family="'IBM Plex Sans', 'Helvetica Neue', Helvetica, Arial, system-ui, sans-serif" text-anchor="start">equity feeds</text>
+<text x="594" y="566" fill="#55554d" font-size="11.5" font-family="'IBM Plex Sans', 'Helvetica Neue', Helvetica, Arial, system-ui, sans-serif" text-anchor="start">latestRoundData</text>
+<rect x="760" y="496" width="160" height="92" rx="6" fill="#ffffff" stroke="#6e6e65" stroke-width="0.8"/>
+<text x="774" y="518" fill="#171714" font-size="13" font-weight="600" font-family="'IBM Plex Sans', 'Helvetica Neue', Helvetica, Arial, system-ui, sans-serif" text-anchor="start">Aggregator router</text>
+<text x="774" y="534" fill="#55554d" font-size="11.5" font-family="'IBM Plex Sans', 'Helvetica Neue', Helvetica, Arial, system-ui, sans-serif" text-anchor="start">Swaps signed by</text>
+<text x="774" y="550" fill="#55554d" font-size="11.5" font-family="'IBM Plex Sans', 'Helvetica Neue', Helvetica, Arial, system-ui, sans-serif" text-anchor="start">the wallet, calldata</text>
+<text x="774" y="566" fill="#55554d" font-size="11.5" font-family="'IBM Plex Sans', 'Helvetica Neue', Helvetica, Arial, system-ui, sans-serif" text-anchor="start">verified first</text>
+<path d="M186 152 L186 240" fill="none" stroke="#6e6e65" stroke-width="1.1" marker-end="url(#system-architecture-arrow)"/>
+<text x="194" y="190" fill="#6e6e65" font-size="10" font-family="'IBM Plex Mono', ui-monospace, 'SF Mono', Menlo, Consolas, monospace" text-anchor="start">HTTPS, JSON</text>
+<path d="M282 340 L282 496" fill="none" stroke="#6e6e65" stroke-width="1.1" stroke-dasharray="4 3" marker-end="url(#system-architecture-arrow)"/>
+<path d="M244 340 L244 372 L160 372 L160 496" fill="none" stroke="#6e6e65" stroke-width="1.1" stroke-dasharray="4 3" marker-end="url(#system-architecture-arrow)"/>
+<path d="M462 340 L462 496" fill="none" stroke="#6e6e65" stroke-width="1.1" stroke-dasharray="4 3" marker-end="url(#system-architecture-arrow)"/>
+<path d="M540 340 L540 372 L622 372 L622 496" fill="none" stroke="#6e6e65" stroke-width="1.1" stroke-dasharray="4 3" marker-end="url(#system-architecture-arrow)"/>
+<path d="M700 340 L700 496" fill="none" stroke="#6e6e65" stroke-width="1.1" stroke-dasharray="4 3" marker-end="url(#system-architecture-arrow)"/>
+<path d="M744 120 L770 120 L770 452" fill="none" stroke="#1d3fbf" stroke-width="1.4"/>
+<path d="M770 452 L184 452 L184 496" fill="none" stroke="#1d3fbf" stroke-width="1.4" marker-end="url(#system-architecture-arrow-accent)"/>
+<path d="M322 452 L322 496" fill="none" stroke="#1d3fbf" stroke-width="1.4" marker-end="url(#system-architecture-arrow-accent)"/>
+<path d="M502 452 L502 496" fill="none" stroke="#1d3fbf" stroke-width="1.4" marker-end="url(#system-architecture-arrow-accent)"/>
+<path d="M770 452 L840 452 L840 496" fill="none" stroke="#1d3fbf" stroke-width="1.4" marker-end="url(#system-architecture-arrow-accent)"/>
+<text x="40" y="624" fill="#6e6e65" font-size="10.5" font-family="'IBM Plex Sans', 'Helvetica Neue', Helvetica, Arial, system-ui, sans-serif" text-anchor="start">Base mainnet, chain 8453.  Dashed: reads by the server (eth_call, logs, HTTPS).</text>
+<text x="500" y="624" fill="#1d3fbf" font-size="10.5" font-family="'IBM Plex Sans', 'Helvetica Neue', Helvetica, Arial, system-ui, sans-serif" text-anchor="start">Solid blue: what the user signs: publish, approve, swap, record.</text>
+</svg>

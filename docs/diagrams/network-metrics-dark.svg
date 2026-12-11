@@ -1,0 +1,69 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg viewBox="0 0 960 440" width="960" height="440" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="network-metrics-title network-metrics-desc">
+<title id="network-metrics-title">How network metrics are counted</title>
+<desc id="network-metrics-desc">Every RebalanceRecorded attestation is classified from chain data: tier A when the same transaction moves at least 1.00 USD of the index constituents for that account, tier B when an earlier transaction of the account within 900 seconds does, otherwise unmatched. Excluded team and test accounts are removed from every figure and shown apart. Headline figures count tier A only.</desc>
+<defs><marker id="network-metrics-arrow" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0, 8 3, 0 6" fill="#94948a"/></marker><marker id="network-metrics-arrow-accent" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0, 8 3, 0 6" fill="#93a8ff"/></marker><marker id="network-metrics-arrow-start" markerWidth="8" markerHeight="6" refX="1" refY="3" orient="auto"><polygon points="8 0, 0 3, 8 6" fill="#94948a"/></marker><marker id="network-metrics-arrow-accent-start" markerWidth="8" markerHeight="6" refX="1" refY="3" orient="auto"><polygon points="8 0, 0 3, 8 6" fill="#93a8ff"/></marker></defs>
+<rect width="100%" height="100%" fill="#0f100e"/>
+<rect x="24" y="36" width="600" height="368" rx="8" fill="#1e1f1b" stroke="#2e2f2a" stroke-width="1"/>
+<rect x="40" y="28" width="349.20000000000005" height="16" rx="2" fill="#0f100e"/>
+<text x="214.60000000000002" y="40" fill="#94948a" font-size="10" font-family="'IBM Plex Mono', ui-monospace, 'SF Mono', Menlo, Consolas, monospace" text-anchor="middle" letter-spacing="1.2">CLASSIFY EVERY ATTESTATION, FROM CHAIN DATA ONLY</text>
+<rect x="40" y="60" width="168" height="76" rx="6" fill="#161714" stroke="#94948a" stroke-width="0.8"/>
+<text x="54" y="82" fill="#edede8" font-size="13" font-weight="600" font-family="'IBM Plex Mono', ui-monospace, 'SF Mono', Menlo, Consolas, monospace" text-anchor="start">RebalanceRecorded</text>
+<text x="54" y="98" fill="#b4b4aa" font-size="11.5" font-family="'IBM Plex Sans', 'Helvetica Neue', Helvetica, Arial, system-ui, sans-serif" text-anchor="start">account, indexId,</text>
+<text x="54" y="114" fill="#b4b4aa" font-size="11.5" font-family="'IBM Plex Sans', 'Helvetica Neue', Helvetica, Arial, system-ui, sans-serif" text-anchor="start">version</text>
+<rect x="232" y="60" width="216" height="76" rx="6" fill="#161714" stroke="#94948a" stroke-width="0.8"/>
+<text x="246" y="82" fill="#edede8" font-size="13" font-weight="600" font-family="'IBM Plex Sans', 'Helvetica Neue', Helvetica, Arial, system-ui, sans-serif" text-anchor="start">Constituent flows in the</text>
+<text x="246" y="98" fill="#b4b4aa" font-size="11.5" font-family="'IBM Plex Sans', 'Helvetica Neue', Helvetica, Arial, system-ui, sans-serif" text-anchor="start">same transaction, worth at</text>
+<text x="246" y="114" fill="#b4b4aa" font-size="11.5" font-family="'IBM Plex Sans', 'Helvetica Neue', Helvetica, Arial, system-ui, sans-serif" text-anchor="start">least 1.00 USD at that block?</text>
+<rect x="472" y="60" width="136" height="76" rx="6" fill="#13291d" stroke="#4fbf86" stroke-width="1.2"/>
+<text x="486" y="82" fill="#4fbf86" font-size="13" font-weight="600" font-family="'IBM Plex Sans', 'Helvetica Neue', Helvetica, Arial, system-ui, sans-serif" text-anchor="start">Tier A</text>
+<text x="486" y="98" fill="#b4b4aa" font-size="11.5" font-family="'IBM Plex Sans', 'Helvetica Neue', Helvetica, Arial, system-ui, sans-serif" text-anchor="start">Matching flows</text>
+<rect x="232" y="176" width="216" height="92" rx="6" fill="#161714" stroke="#94948a" stroke-width="0.8"/>
+<text x="246" y="198" fill="#edede8" font-size="13" font-weight="600" font-family="'IBM Plex Sans', 'Helvetica Neue', Helvetica, Arial, system-ui, sans-serif" text-anchor="start">Sent by the account, and an</text>
+<text x="246" y="214" fill="#b4b4aa" font-size="11.5" font-family="'IBM Plex Sans', 'Helvetica Neue', Helvetica, Arial, system-ui, sans-serif" text-anchor="start">earlier transaction of it,</text>
+<text x="246" y="230" fill="#b4b4aa" font-size="11.5" font-family="'IBM Plex Sans', 'Helvetica Neue', Helvetica, Arial, system-ui, sans-serif" text-anchor="start">at most 900 s before, has</text>
+<text x="246" y="246" fill="#b4b4aa" font-size="11.5" font-family="'IBM Plex Sans', 'Helvetica Neue', Helvetica, Arial, system-ui, sans-serif" text-anchor="start">such flows?</text>
+<rect x="472" y="176" width="136" height="92" rx="6" fill="#1a2147" stroke="#93a8ff" stroke-width="1.2"/>
+<text x="486" y="198" fill="#93a8ff" font-size="13" font-weight="600" font-family="'IBM Plex Sans', 'Helvetica Neue', Helvetica, Arial, system-ui, sans-serif" text-anchor="start">Tier B</text>
+<text x="486" y="214" fill="#b4b4aa" font-size="11.5" font-family="'IBM Plex Sans', 'Helvetica Neue', Helvetica, Arial, system-ui, sans-serif" text-anchor="start">Linked, never in a</text>
+<text x="486" y="230" fill="#b4b4aa" font-size="11.5" font-family="'IBM Plex Sans', 'Helvetica Neue', Helvetica, Arial, system-ui, sans-serif" text-anchor="start">headline figure</text>
+<rect x="232" y="308" width="216" height="76" rx="6" fill="#2e2410" stroke="#e0a93b" stroke-width="1.2"/>
+<text x="246" y="330" fill="#edede8" font-size="13" font-weight="600" font-family="'IBM Plex Sans', 'Helvetica Neue', Helvetica, Arial, system-ui, sans-serif" text-anchor="start">Unmatched</text>
+<text x="246" y="346" fill="#b4b4aa" font-size="11.5" font-family="'IBM Plex Sans', 'Helvetica Neue', Helvetica, Arial, system-ui, sans-serif" text-anchor="start">No flows, dust, or no</text>
+<text x="246" y="362" fill="#b4b4aa" font-size="11.5" font-family="'IBM Plex Sans', 'Helvetica Neue', Helvetica, Arial, system-ui, sans-serif" text-anchor="start">usable reference price</text>
+<path d="M208 98 L232 98" fill="none" stroke="#94948a" stroke-width="1.1" marker-end="url(#network-metrics-arrow)"/>
+<path d="M448 98 L472 98" fill="none" stroke="#94948a" stroke-width="1.1" marker-end="url(#network-metrics-arrow)"/>
+<rect x="445.7" y="80" width="28.6" height="15" rx="2" fill="#0f100e"/>
+<text x="460" y="91" fill="#94948a" font-size="10" font-family="'IBM Plex Mono', ui-monospace, 'SF Mono', Menlo, Consolas, monospace" text-anchor="middle">yes</text>
+<path d="M340 136 L340 176" fill="none" stroke="#94948a" stroke-width="1.1" marker-end="url(#network-metrics-arrow)"/>
+<rect x="344.8" y="148" width="22.4" height="15" rx="2" fill="#0f100e"/>
+<text x="356" y="159" fill="#94948a" font-size="10" font-family="'IBM Plex Mono', ui-monospace, 'SF Mono', Menlo, Consolas, monospace" text-anchor="middle">no</text>
+<path d="M448 222 L472 222" fill="none" stroke="#94948a" stroke-width="1.1" marker-end="url(#network-metrics-arrow)"/>
+<rect x="445.7" y="204" width="28.6" height="15" rx="2" fill="#0f100e"/>
+<text x="460" y="215" fill="#94948a" font-size="10" font-family="'IBM Plex Mono', ui-monospace, 'SF Mono', Menlo, Consolas, monospace" text-anchor="middle">yes</text>
+<path d="M340 268 L340 308" fill="none" stroke="#94948a" stroke-width="1.1" marker-end="url(#network-metrics-arrow)"/>
+<rect x="344.8" y="280" width="22.4" height="15" rx="2" fill="#0f100e"/>
+<text x="356" y="291" fill="#94948a" font-size="10" font-family="'IBM Plex Mono', ui-monospace, 'SF Mono', Menlo, Consolas, monospace" text-anchor="middle">no</text>
+<rect x="648" y="36" width="288" height="368" rx="8" fill="#1e1f1b" stroke="#2e2f2a" stroke-width="1"/>
+<rect x="664" y="28" width="176.70000000000002" height="16" rx="2" fill="#0f100e"/>
+<text x="752.35" y="40" fill="#94948a" font-size="10" font-family="'IBM Plex Mono', ui-monospace, 'SF Mono', Menlo, Consolas, monospace" text-anchor="middle" letter-spacing="1.2">THEN, BEFORE ANY FIGURE</text>
+<rect x="664" y="60" width="256" height="112" rx="6" fill="#161714" stroke="#94948a" stroke-width="0.8"/>
+<text x="678" y="82" fill="#edede8" font-size="13" font-weight="600" font-family="'IBM Plex Sans', 'Helvetica Neue', Helvetica, Arial, system-ui, sans-serif" text-anchor="start">Excluded accounts</text>
+<text x="678" y="98" fill="#b4b4aa" font-size="11.5" font-family="'IBM Plex Sans', 'Helvetica Neue', Helvetica, Arial, system-ui, sans-serif" text-anchor="start">Team, test and operator</text>
+<text x="678" y="114" fill="#b4b4aa" font-size="11.5" font-family="'IBM Plex Sans', 'Helvetica Neue', Helvetica, Arial, system-ui, sans-serif" text-anchor="start">addresses, each with a label</text>
+<text x="678" y="130" fill="#b4b4aa" font-size="11.5" font-family="'IBM Plex Sans', 'Helvetica Neue', Helvetica, Arial, system-ui, sans-serif" text-anchor="start">Public in the configuration</text>
+<text x="678" y="146" fill="#b4b4aa" font-size="11.5" font-family="'IBM Plex Sans', 'Helvetica Neue', Helvetica, Arial, system-ui, sans-serif" text-anchor="start">and listed on /network</text>
+<rect x="664" y="200" width="256" height="92" rx="6" fill="#13291d" stroke="#4fbf86" stroke-width="1.2"/>
+<text x="678" y="222" fill="#4fbf86" font-size="13" font-weight="600" font-family="'IBM Plex Sans', 'Helvetica Neue', Helvetica, Arial, system-ui, sans-serif" text-anchor="start">Headline figures</text>
+<text x="678" y="238" fill="#b4b4aa" font-size="11.5" font-family="'IBM Plex Sans', 'Helvetica Neue', Helvetica, Arial, system-ui, sans-serif" text-anchor="start">Tier A attestations, distinct</text>
+<text x="678" y="254" fill="#b4b4aa" font-size="11.5" font-family="'IBM Plex Sans', 'Helvetica Neue', Helvetica, Arial, system-ui, sans-serif" text-anchor="start">accounts, accounts within</text>
+<text x="678" y="270" fill="#b4b4aa" font-size="11.5" font-family="'IBM Plex Sans', 'Helvetica Neue', Helvetica, Arial, system-ui, sans-serif" text-anchor="start">tolerance, value moved</text>
+<rect x="664" y="316" width="256" height="72" rx="6" fill="#1e1f1b" stroke="#94948a" stroke-width="0.8"/>
+<text x="678" y="338" fill="#edede8" font-size="13" font-weight="600" font-family="'IBM Plex Sans', 'Helvetica Neue', Helvetica, Arial, system-ui, sans-serif" text-anchor="start">Excluded activity</text>
+<text x="678" y="354" fill="#b4b4aa" font-size="11.5" font-family="'IBM Plex Sans', 'Helvetica Neue', Helvetica, Arial, system-ui, sans-serif" text-anchor="start">Their indexes and attestations,</text>
+<text x="678" y="370" fill="#b4b4aa" font-size="11.5" font-family="'IBM Plex Sans', 'Helvetica Neue', Helvetica, Arial, system-ui, sans-serif" text-anchor="start">counted apart and nowhere else</text>
+<path d="M792 172 L792 200" fill="none" stroke="#94948a" stroke-width="1.1" marker-end="url(#network-metrics-arrow)"/>
+<path d="M608 98 L636 98 L636 116 L664 116" fill="none" stroke="#94948a" stroke-width="1.1" marker-end="url(#network-metrics-arrow)"/>
+<path d="M920 116 L930 116 L930 352 L920 352" fill="none" stroke="#94948a" stroke-width="1.1" stroke-dasharray="4 3" marker-end="url(#network-metrics-arrow)"/>
+<text x="40" y="428" fill="#b4b4aa" font-size="11" font-family="'IBM Plex Sans', 'Helvetica Neue', Helvetica, Arial, system-ui, sans-serif" text-anchor="start">No database: any server recomputes the same rows from the registry events, the receipts and reads at each block.</text>
+</svg>
