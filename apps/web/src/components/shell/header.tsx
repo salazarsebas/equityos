@@ -1,6 +1,7 @@
 import NextLink from "next/link";
 import { AccountSlot } from "@/components/wallet/account-slot";
 import { site } from "@/lib/site";
+import { BrandMark } from "./brand-mark";
 import { Container } from "./container";
 import { PrimaryNav } from "./primary-nav";
 import { ThemeToggle } from "./theme-toggle";
@@ -16,8 +17,9 @@ export function Header() {
       <Container className="flex min-h-14 flex-wrap items-center gap-x-3 sm:gap-x-6 lg:flex-nowrap lg:gap-x-8">
         <NextLink
           href="/"
-          className="inline-flex items-center rounded-sm text-md font-semibold text-primary pointer-coarse:min-h-11"
+          className="inline-flex items-center gap-2 rounded-sm text-md font-semibold text-primary pointer-coarse:min-h-11"
         >
+          <BrandMark className="size-6 shrink-0" />
           {site.name}
         </NextLink>
         <div className="order-last h-10 w-full overflow-x-auto pointer-coarse:h-11 lg:order-none lg:h-14 lg:w-auto lg:overflow-visible">
