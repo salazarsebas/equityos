@@ -24,7 +24,7 @@ describe("getNetworkMetrics", () => {
     });
     const error = await client.getNetworkMetrics().catch((rejection: unknown) => rejection);
     expect(error).toBeInstanceOf(RegistryNotDeployedError);
-    expect(error).toMatchObject({ status: 409, chainId: 8453, reason: "not_configured" });
+    expect(error).toMatchObject({ status: 409, chainId: 84532, reason: "not_configured" });
   });
 
   test("a metric without its block range is refused, never returned half decoded", async () => {

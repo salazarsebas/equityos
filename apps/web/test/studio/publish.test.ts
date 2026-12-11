@@ -251,8 +251,12 @@ describe("verifyPublication", () => {
 describe("networkPolicy", () => {
   const deployment = { registry: REGISTRY, rebalanceLog: REGISTRY, deployBlock: 100n } as const;
 
-  test("the real map: nothing is published on Base or Base Sepolia, a local chain needs no acknowledgement", () => {
-    expect(networkPolicy(8453)).toEqual({ status: "not_deployed" });
+  test("the real map: Base mainnet needs the acknowledgement, Base Sepolia is not deployed, a local chain needs none", () => {
+    expect(networkPolicy(8453)).toMatchObject({
+      status: "available",
+      deployment: { deployBlock: 68_906_842n },
+      requiresAcknowledgement: true,
+    });
     expect(networkPolicy(84_532)).toEqual({ status: "not_deployed" });
     expect(networkPolicy(31_337)).toMatchObject({ status: "available", requiresAcknowledgement: false });
     expect(networkPolicy(1)).toEqual({ status: "not_deployed" });

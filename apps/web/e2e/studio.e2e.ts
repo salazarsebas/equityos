@@ -1,8 +1,22 @@
 import { readFile } from "node:fs/promises";
 import { expect, type Locator, type Page, test } from "@playwright/test";
 import { keccak256, stringToHex } from "viem";
+import { mockBaseRpc } from "./wallet-support";
 
-/** Console errors, uncaught exceptions and every request that leaves the app's origin. */
+/**
+ * The public Base mainnet endpoint. The Studio reads the registry code there, since the deployment map records
+ * Base mainnet. `mockBaseRpc` answers it inside the browser, so a request to it never reaches a network.
+ */
+const MOCKED_BASE_RPC = "https://mainnet.base.org/";
+
+/** JSON-RPC methods the mocked Base mainnet endpoint was asked for in the current test. */
+let baseMethods: string[] = [];
+
+test.beforeEach(async ({ page }) => {
+  baseMethods = await mockBaseRpc(page, {});
+});
+
+/** Console errors, uncaught exceptions and every request that leaves the app's origin, apart from the mock. */
 function watch(page: Page, baseURL: string | undefined) {
   const errors: string[] = [];
   const external: string[] = [];
@@ -12,7 +26,9 @@ function watch(page: Page, baseURL: string | undefined) {
   page.on("pageerror", (error) => errors.push(error.message));
   page.on("request", (request) => {
     const url = request.url();
-    if (!url.startsWith(baseURL ?? "") && !/^(data|blob):/.test(url)) external.push(url);
+    if (!url.startsWith(baseURL ?? "") && !url.startsWith(MOCKED_BASE_RPC) && !/^(data|blob):/.test(url)) {
+      external.push(url);
+    }
   });
   return { errors, external };
 }
@@ -48,8 +64,9 @@ test("an empty draft says what is left, without a wallet and without leaving the
     "Select at least one constituent.",
   ]);
   await expect(footerAction(page, "3 steps to do")).toHaveAttribute("aria-disabled", "true");
-  await expect(page.getByRole("note")).toContainText("Publishing is not available on Base.");
-  await expect(page.getByRole("note")).toContainText("The registry is not deployed on this network.");
+  // Base mainnet has the registry: its code is read, and publishing is not said to be unavailable.
+  await expect.poll(() => baseMethods).toContain("eth_getCode");
+  await expect(page.getByRole("note").filter({ hasText: "Publishing is not available" })).toHaveCount(0);
   // Ineligible assets are listed with the reason and cannot be selected.
   await expect(asset(page, "RKTc")).toBeDisabled();
   await expect(page.getByRole("list", { name: "Listed assets" })).toContainText(
@@ -203,6 +220,9 @@ test("the review shows the call and says that publishing is unavailable where th
   const { errors, external } = watch(page, baseURL);
   await open(page);
   await buildDraft(page);
+  // Base Sepolia: the deployment map records no deployment there, so nothing is read from it.
+  await page.getByLabel("Network").selectOption({ label: "Base Sepolia" });
+  await expect(json(page)).toContainText('"chainId":84532');
   const shown = await text(json(page));
   await footerAction(page, "Review and publish").click();
   await expect(page.getByRole("heading", { name: "Review and publish" })).toBeVisible();
@@ -212,16 +232,40 @@ test("the review shows the call and says that publishing is unavailable where th
   const sent = page.getByRole("region", { name: "tokens and weightsBps" });
   await expect(sent.getByRole("row")).toHaveCount(4);
   await expect(sent).toContainText("3,334");
-  await expect(page.getByRole("note").filter({ hasText: "Publishing is not available on Base." })).toBeVisible();
+  await expect(
+    page.getByRole("note").filter({ hasText: "Publishing is not available on Base Sepolia." }),
+  ).toBeVisible();
   await expect(page.getByRole("button", { name: /Publish version/ })).toHaveCount(0);
   await expect(page.getByRole("button", { name: /Connect wallet to publish/ })).toHaveCount(0);
   const registry = page
     .getByRole("list", { name: "Preconditions" })
     .getByRole("listitem")
-    .filter({ hasText: "Registry on Base" });
+    .filter({ hasText: "Registry on Base Sepolia" });
   await expect(registry).toHaveAttribute("data-state", "blocked");
   await page.getByRole("button", { name: "Back to the editor" }).click();
   await expect(name(page)).toHaveValue("Chips and Platforms");
+  expect(errors).toEqual([]);
+  expect(external).toEqual([]);
+});
+
+test("on Base the review finds the registry code and asks for a wallet and the mainnet acknowledgement", async ({
+  page,
+  baseURL,
+}) => {
+  const { errors, external } = watch(page, baseURL);
+  await open(page);
+  await buildDraft(page);
+  await footerAction(page, "Review and publish").click();
+  await expect(page.getByRole("heading", { name: "Review and publish" })).toBeVisible();
+  const checks = page.getByRole("list", { name: "Preconditions" }).getByRole("listitem");
+  await expect(checks.filter({ hasText: "Registry on Base" })).toHaveAttribute("data-state", "done");
+  await expect(checks.filter({ hasText: "Wallet" }).first()).toHaveAttribute("data-state", "todo");
+  await expect(page.getByRole("note").filter({ hasText: "Publishing is not available" })).toHaveCount(0);
+  await expect(
+    page.getByLabel("I understand that this is a real transaction on Base that costs gas and cannot be undone."),
+  ).toBeDisabled();
+  await expect(page.getByRole("button", { name: "Connect wallet to publish" })).toBeVisible();
+  expect(baseMethods).toContain("eth_getCode");
   expect(errors).toEqual([]);
   expect(external).toEqual([]);
 });

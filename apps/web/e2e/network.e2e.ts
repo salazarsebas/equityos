@@ -126,7 +126,7 @@ test.describe("network page without usage or without a registry", () => {
   test("where the registry is not deployed, the page says so and shows no figure", async ({ page }) => {
     const errors = collectErrors(page);
     await page.goto(`${NOT_DEPLOYED_ORIGIN}/network`);
-    await expect(page.getByText("The index registry is not deployed on Base yet")).toBeVisible();
+    await expect(page.getByText("The index registry is not deployed on Base Sepolia yet")).toBeVisible();
     await expect(page.locator("dd.num")).toHaveCount(0);
     await expectEveryDefinition(page, NOT_DEPLOYED_ORIGIN);
     const api = await page.request.get(`${NOT_DEPLOYED_ORIGIN}/api/v1/network`);

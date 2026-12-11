@@ -59,11 +59,10 @@ test("a live network is either not deployed or deployed at a positive block", ()
   expect(DEPLOYMENTS[LOCAL_CHAIN_ID].deployBlock).toBe(0n);
 });
 
-test("Base mainnet is not recorded as deployed before Base Sepolia", () => {
-  // The release order is Base Sepolia first. A map that records mainnet alone skipped that step.
-  if (DEPLOYMENTS[BASE_MAINNET_CHAIN_ID].deployBlock !== null) {
-    expect(DEPLOYMENTS[BASE_SEPOLIA_CHAIN_ID].deployBlock).not.toBeNull();
-  }
+test("Base mainnet records the block of its deployment", () => {
+  // Deployed directly to Base mainnet after the full sequence was rehearsed on a fork. Block of the IndexRegistry
+  // transaction 0xb573d870661398386ffe6958ad4f398cdf04d7cb94ab51224017c1da6cd6a29f.
+  expect(DEPLOYMENTS[BASE_MAINNET_CHAIN_ID].deployBlock).toBe(68_906_842n);
 });
 
 test("isSupportedChainId accepts exactly the chains of the map", () => {

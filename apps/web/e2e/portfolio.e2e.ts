@@ -157,7 +157,7 @@ test.describe("portfolio page", () => {
 
   test("a network without the registry says so, as the explorer does", async ({ page }) => {
     await page.goto(`${NOT_DEPLOYED_ORIGIN}/portfolio?index=${INDEX}&address=${ABOVE}`);
-    await expect(page.getByText("The index registry is not deployed on Base yet")).toBeVisible();
+    await expect(page.getByText("The index registry is not deployed on Base Sepolia yet")).toBeVisible();
     await expect(page.getByLabel("Index")).toHaveCount(0);
   });
 });

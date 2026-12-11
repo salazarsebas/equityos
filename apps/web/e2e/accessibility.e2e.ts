@@ -5,6 +5,11 @@ import { buildReadyPlan, fairPriceE8, NVDA, OPEN_MARKET_TIME, TSLA, USDC } from 
 import { EMPTY_REGISTRY_ORIGIN, NOT_DEPLOYED_ORIGIN } from "./servers";
 import { installMockWallet, mockBaseRpc, TEST_ACCOUNT } from "./wallet-support";
 
+/** The Studio reads the registry code on Base mainnet: answer it in the browser, so no test reaches a network. */
+test.beforeEach(async ({ page }) => {
+  await mockBaseRpc(page, {});
+});
+
 /**
  * Automated accessibility check with axe-core: every route of the site, in the light and the dark theme, fails on
  * a serious or critical violation of WCAG 2.2 A and AA or of the axe best practices. The failure message lists every

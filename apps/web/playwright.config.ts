@@ -25,7 +25,8 @@ function server(serverPort: number, env: Record<string, string>) {
  *
  * - The main server replays the recorded market data of `test/fixtures/market`, with the clock fixed at the
  *   recorded block, and the recorded registry of `test/fixtures/registry`: a local chain after the seed.
- * - The second server has no registry: it reads Base mainnet, where the registry is not deployed.
+ * - The second server has no registry: it reads Base Sepolia, where the deployment map records no deployment, so
+ *   nothing is requested from it.
  * - The third server replays a registry that is deployed and holds no index.
  *
  * `e2e/servers.ts` gives the tests the address of the second and the third.
@@ -50,7 +51,7 @@ export default defineConfig({
       // The account of the usage seed that stands for a team or test account.
       EQUITYOS_EXCLUDED_ACCOUNTS: "0x5eed00000000000000000000000000000000000e=Local seed test account",
     }),
-    server(port + 1, {}),
+    server(port + 1, { EQUITYOS_CHAIN_ID: "84532" }),
     server(port + 2, { REGISTRY_REPLAY_DIR: "test/fixtures/registry-empty" }),
   ],
 });

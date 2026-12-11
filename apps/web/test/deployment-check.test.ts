@@ -25,6 +25,12 @@ const DEPLOYED = {
   84532: { ...DEPLOYMENTS[84532], deployBlock: 1_000n },
 };
 
+/** A map that records no deployment on Base mainnet either. */
+const MAINNET_NOT_DEPLOYED = {
+  ...DEPLOYMENTS,
+  8453: { ...DEPLOYMENTS[8453], deployBlock: null },
+};
+
 function variables(env: DeploymentEnvironment, deployments = DEPLOYMENTS): string[] {
   return checkDeploymentConfiguration(env, deployments).map(({ variable }) => variable);
 }
@@ -94,7 +100,10 @@ describe("checkDeploymentConfiguration", () => {
   });
 
   test("refuses a claim of a deployed registry on a chain where the map records none", () => {
-    expect(variables({ ...COMPLETE, EQUITYOS_REQUIRE_REGISTRY: "true" })).toEqual(["EQUITYOS_REQUIRE_REGISTRY"]);
+    // The real map records Base mainnet and not Base Sepolia.
+    expect(variables({ ...COMPLETE, EQUITYOS_REQUIRE_REGISTRY: "true" })).toEqual([]);
+    const claim = { ...COMPLETE, EQUITYOS_REQUIRE_REGISTRY: "true" };
+    expect(variables(claim, MAINNET_NOT_DEPLOYED)).toEqual(["EQUITYOS_REQUIRE_REGISTRY"]);
     const sepolia = {
       ...COMPLETE,
       EQUITYOS_CHAIN_ID: "84532",

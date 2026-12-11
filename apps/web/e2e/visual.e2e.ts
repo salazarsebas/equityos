@@ -1,4 +1,5 @@
 import { expect, test } from "@playwright/test";
+import { mockBaseRpc } from "./wallet-support";
 
 /**
  * Screenshot baselines of the main pages at phone, tablet and desktop widths in both themes, on the production
@@ -40,6 +41,8 @@ for (const { name, path } of pages) {
           reducedMotion: "reduce",
           extraHTTPHeaders: { "x-vercel-ip-country": "CR" },
         });
+        // The Studio reads the registry code on Base mainnet: answered in the browser, never by a network.
+        await mockBaseRpc(context, {});
         const page = await context.newPage();
         await page.goto(path, { waitUntil: "networkidle" });
         // Ready when the client parts have mounted: the wallet control is resolved and no region is loading.

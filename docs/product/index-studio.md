@@ -91,8 +91,9 @@ Everything up to the publish button works without a wallet.
 | Base Sepolia  | When the deployment map records a deployment                                             |
 | Local (Anvil) | In development builds, when the contracts are deployed on the node                       |
 
-The registry is not deployed on Base or Base Sepolia, so today the Studio says "Publishing is not available" on
-both, in the editor and in the review, and offers the export. Drafting is not affected.
+The registry is deployed on Base, so publishing there is offered with the acknowledgement. It is not deployed on
+Base Sepolia, so there the Studio says "Publishing is not available", in the editor and in the review, and offers
+the export. Drafting is not affected.
 
 Publishing an index is not trading, and the execution gate of the wallet layer does not apply to it.
 

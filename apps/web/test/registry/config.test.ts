@@ -55,8 +55,14 @@ describe("resolveRegistryConfig", () => {
   });
 
   test("needs no RPC endpoint, so a chain without the registry is usable in production as it is", () => {
-    expect(resolveRegistryConfig({ NODE_ENV: "production" }).deployment.deployBlock).toBeNull();
-    expect(resolveRegistryConfig({ NODE_ENV: "production", EQUITYOS_CHAIN_ID: "84532" }).chainId).toBe(84_532);
+    const sepolia = resolveRegistryConfig({ NODE_ENV: "production", EQUITYOS_CHAIN_ID: "84532" });
+    expect(sepolia.chainId).toBe(84_532);
+    expect(sepolia.deployment.deployBlock).toBeNull();
+  });
+
+  test("the real map records Base mainnet from its deploy block, and Base Sepolia as not deployed", () => {
+    expect(resolveRegistryConfig({ NODE_ENV: "production" }).deployment.deployBlock).toBe(68_906_842n);
+    expect(resolveRegistryConfig({ EQUITYOS_CHAIN_ID: "84532" }).deployment.deployBlock).toBeNull();
   });
 
   test("the log range is configurable and must be a positive integer", () => {

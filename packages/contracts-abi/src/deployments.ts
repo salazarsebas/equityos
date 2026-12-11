@@ -43,7 +43,8 @@ export type SupportedChainId = typeof BASE_MAINNET_CHAIN_ID | typeof BASE_SEPOLI
 /**
  * The deployment of the contracts on each supported chain.
  *
- * Neither contract is deployed on Base mainnet or Base Sepolia, so both carry `deployBlock: null`. A local
+ * Both contracts are deployed on Base mainnet from block 68,906,842 and verified on Sourcify. Base Sepolia has no
+ * deployment, so its entry carries `deployBlock: null`. A local
  * chain starts empty on every run: its entry scans from genesis, and whether the contracts are there is
  * established by reading the code at the address.
  */
@@ -51,7 +52,7 @@ export const DEPLOYMENTS: Readonly<Record<SupportedChainId, Deployment>> = {
   [BASE_MAINNET_CHAIN_ID]: {
     registry: INDEX_REGISTRY_ADDRESS,
     rebalanceLog: REBALANCE_LOG_ADDRESS,
-    deployBlock: null,
+    deployBlock: 68_906_842n,
   },
   [BASE_SEPOLIA_CHAIN_ID]: {
     registry: INDEX_REGISTRY_ADDRESS,

@@ -1,5 +1,6 @@
 import { type Browser, expect, type Page, test } from "@playwright/test";
 import { EMPTY_REGISTRY_ORIGIN, NOT_DEPLOYED_ORIGIN } from "./servers";
+import { mockBaseRpc } from "./wallet-support";
 
 /**
  * Responsive layout check: on every public route, at phone, tablet and desktop widths and in both themes, the
@@ -56,6 +57,8 @@ async function openPage(browser: Browser, route: string, width: number, theme: T
     hasTouch: touch,
     isMobile: touch,
   });
+  // The Studio reads the registry code on Base mainnet: answered in the browser, so no request reaches a network.
+  await mockBaseRpc(context, {});
   await context.addInitScript((stored) => {
     try {
       localStorage.setItem("equityos-theme", stored);

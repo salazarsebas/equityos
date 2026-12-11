@@ -262,14 +262,20 @@ describe("refusals, before anything is sent", () => {
     expect(chain.methods).toEqual(["eth_chainId"]);
   });
 
-  test("refuses a chain the deployment map records no registry on: the real map today", async () => {
-    for (const chainId of [SEPOLIA, MAINNET]) {
+  test("refuses a chain the deployment map records no registry on", async () => {
+    // Base Sepolia, from the real map, and Base mainnet, from a map that does not record it.
+    const mainnetNotDeployed = { ...DEPLOYMENTS, [MAINNET]: { ...DEPLOYMENTS[MAINNET], deployBlock: null } };
+    for (const [chainId, deployments] of [
+      [SEPOLIA, DEPLOYMENTS],
+      [MAINNET, mainnetNotDeployed],
+    ] as const) {
       const chain = fakeChain({ chainId });
       const promise = seedPublic({
         transport: chain.transport,
         snapshot: recordedSnapshot,
         env: { SEED_CREATOR: CREATOR, SEED_MAINNET: "true" },
         send: false,
+        deployments,
       });
       expect((await refusal(promise)).code).toBe("not_in_deployment_map");
       expect(chain.methods).toEqual(["eth_chainId"]);

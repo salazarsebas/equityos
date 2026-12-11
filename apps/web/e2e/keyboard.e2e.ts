@@ -2,6 +2,11 @@ import { expect, type Locator, type Page, test } from "@playwright/test";
 import { answerPlan, CHAIN_TIME, fairPrices, readyPlan } from "./execution-support";
 import { installMockWallet, mockBaseRpc, TEST_ACCOUNT } from "./wallet-support";
 
+/** The Studio reads the registry code on Base mainnet: answer it in the browser, so no test reaches a network. */
+test.beforeEach(async ({ page }) => {
+  await mockBaseRpc(page, {});
+});
+
 /**
  * Keyboard-only runs of the publish and execute journeys: after the first page load, every step is a key press,
  * with no click and no pointer. At every focus stop the focused element must show the focus indicator (the 2 px

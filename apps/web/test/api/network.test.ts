@@ -2,10 +2,10 @@ import { describe, expect, test } from "bun:test";
 import { API_VERSION_HEADER } from "../../src/server/api/http";
 import { networkHandler } from "../../src/server/api/network";
 import { createNetworkService, METRIC_DEFINITIONS } from "../../src/server/network";
-import { RegistryUpstreamError, resolveRegistryConfig } from "../../src/server/registry";
+import { RegistryUpstreamError } from "../../src/server/registry";
 import { createRegistryReader } from "../../src/server/registry/reader";
 import { constructedRead, EXCLUDED_SEED_ACCOUNT, recordedNetwork, stubNetwork, TEAM } from "../network/support";
-import { get } from "./support";
+import { get, NOT_DEPLOYED_CHAIN_ID, notDeployedConfig } from "./support";
 
 const NOW = 1_800_000_000;
 
@@ -13,9 +13,9 @@ function handler(network = stubNetwork(constructedRead())) {
   return networkHandler({ network, mode: () => "replay", now: () => NOW });
 }
 
-/** The real service on Base mainnet, where the registry is not deployed: no request is made. */
+/** The real service on Base Sepolia, where the registry is not deployed: no request is made. */
 function notDeployed() {
-  const config = resolveRegistryConfig({});
+  const config = notDeployedConfig();
   const service = createNetworkService({
     reader: createRegistryReader({ config }),
     config,
@@ -184,7 +184,7 @@ describe("GET /api/v1/network", () => {
     expect(response.status).toBe(409);
     expect((await response.json()).error).toMatchObject({
       code: "registry_not_deployed",
-      details: { chainId: 8453, reason: "not_configured" },
+      details: { chainId: NOT_DEPLOYED_CHAIN_ID, reason: "not_configured" },
     });
   });
 

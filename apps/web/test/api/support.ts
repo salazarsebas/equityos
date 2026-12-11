@@ -11,6 +11,7 @@ import {
 import { b20AssetAbi, erc20BalanceAbi, multicall3Abi } from "../../src/server/market/abis";
 import { createMarketData, type MarketData } from "../../src/server/market/index";
 import { MULTICALL3_ADDRESS } from "../../src/server/market/onchain";
+import { type RegistryConfig, resolveRegistryConfig } from "../../src/server/registry/config";
 import { createRegistryReader, type RegistryReader } from "../../src/server/registry/reader";
 import { loadRegistryReplay } from "../../src/server/registry/replay";
 import { fixtureFetch, fixtureTransport, onchainFixture } from "../market/support";
@@ -114,6 +115,24 @@ export function get(path: string, headers: Record<string, string> = {}): Request
 export function recordedRegistry(directory = "registry"): RegistryReader {
   const { config, client } = loadRegistryReplay(new URL(`../fixtures/${directory}`, import.meta.url).pathname);
   return createRegistryReader({ config, client });
+}
+
+/**
+ * Base Sepolia, where the deployment map records no registry. A reader of it answers registry_not_deployed
+ * without a client, so nothing is requested.
+ */
+export const NOT_DEPLOYED_CHAIN_ID = 84_532;
+
+/** The configuration of `NOT_DEPLOYED_CHAIN_ID`, from the real deployment map. */
+export function notDeployedConfig(): RegistryConfig {
+  const config = resolveRegistryConfig({ EQUITYOS_CHAIN_ID: String(NOT_DEPLOYED_CHAIN_ID) });
+  if (config.deployment.deployBlock !== null) throw new Error("the not-deployed test chain records a deployment");
+  return config;
+}
+
+/** A reader of `NOT_DEPLOYED_CHAIN_ID`: every read is registry_not_deployed and no request is made. */
+export function notDeployedRegistry(): RegistryReader {
+  return createRegistryReader({ config: notDeployedConfig() });
 }
 
 /** A reader of an in-memory chain the test controls. */

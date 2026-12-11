@@ -15,7 +15,16 @@ calculator, and whoever follows an index holds the tokens in their own wallet. I
 
 ## Status
 
-Early development. The contracts are not deployed on any network, so no index can be published or replicated yet.
+Live on Base mainnet. The contracts are deployed on Base mainnet (chain 8453) from block 68,906,842, and their source is
+verified on Sourcify with an exact match:
+
+| Contract        | Address                                      |
+| --------------- | -------------------------------------------- |
+| `IndexRegistry` | `0x4BD4D49A9C88f75FB97674488E23A7Fa59F9506c` |
+| `RebalanceLog`  | `0x593449aeF0Efc05528D3BC7bE9eb8d99e39AA41c` |
+
+Three seed indexes are published there. The contracts are not deployed on Base Sepolia. See
+[docs/development/deployment.md](docs/development/deployment.md).
 
 What exists today:
 
@@ -36,17 +45,19 @@ What exists today:
 - Developer pages at `/developers`: quickstart, an API reference generated from the OpenAPI document and a
   methodology spec reference generated from its JSON Schema.
 
-The Index Studio drafts, validates and exports an index, and publishes it where the registry is deployed, which
-today is a local chain only. See [docs/product/index-studio.md](docs/product/index-studio.md).
+The Index Studio drafts, validates and exports an index, and publishes it where the registry is deployed: Base
+mainnet, after an explicit acknowledgement, and a local chain in development builds. See
+[docs/product/index-studio.md](docs/product/index-studio.md).
 
 The portfolio page compares any address with a published index and previews a rebalance plan at reference
 prices. For the connected owner of the address, where execution is available, it prepares an executable plan on
 Base mainnet, verifies every call in the browser and asks the user's own wallet to sign it, in one atomic batch
-or one transaction at a time; the site holds no key. The contracts are not deployed on Base, so no attestation is
-recorded there. See [docs/product/portfolio.md](docs/product/portfolio.md) and
+or one transaction at a time; the site holds no key. When the index was read from the registry on Base mainnet and
+`RebalanceLog` has code there, the plan also includes the call that records the rebalance in `RebalanceLog`. See
+[docs/product/portfolio.md](docs/product/portfolio.md) and
 [docs/security/execution-sending.md](docs/security/execution-sending.md).
 
-Not built yet: new versions of a published index from the app, automated or scheduled rebalancing.
+Not built yet: automated or scheduled rebalancing.
 
 Changes are recorded in [CHANGELOG.md](CHANGELOG.md).
 

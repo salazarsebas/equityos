@@ -212,7 +212,7 @@ describe("errors", () => {
     expect(error).toMatchObject({
       status: 409,
       code: "registry_not_deployed",
-      chainId: 8453,
+      chainId: 84532,
       registry: "0x4bd4d49a9c88f75fb97674488e23a7fa59f9506c",
       reason: "not_configured",
       retryAfterSeconds: null,

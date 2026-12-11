@@ -358,7 +358,7 @@ test.describe("states of the registry", () => {
     const errors = collectErrors(page);
     await page.goto(`${NOT_DEPLOYED_ORIGIN}/indexes`);
     await expect(page.getByRole("heading", { level: 1, name: "Indexes" })).toBeVisible();
-    await expect(page.getByText("The index registry is not deployed on Base yet")).toBeVisible();
+    await expect(page.getByText("The index registry is not deployed on Base Sepolia yet")).toBeVisible();
     await expect(
       page.getByText("This is different from a registry that is deployed and holds no index."),
     ).toBeVisible();
@@ -369,17 +369,17 @@ test.describe("states of the registry", () => {
     await expect(page.getByRole("region", { name: "Published indexes" })).toHaveCount(0);
     await expect(page.getByRole("main").getByRole("alert")).toHaveCount(0);
     await page.goto(`${NOT_DEPLOYED_ORIGIN}/indexes/${DIVERSIFIED}`);
-    await expect(page.getByText("The index registry is not deployed on Base yet")).toBeVisible();
+    await expect(page.getByText("The index registry is not deployed on Base Sepolia yet")).toBeVisible();
     expect(errors).toEqual([]);
 
     const list = await request.get(`${NOT_DEPLOYED_ORIGIN}/api/v1/indexes`);
     expect(list.status()).toBe(409);
     expect((await list.json()).error).toMatchObject({
       code: "registry_not_deployed",
-      details: { chainId: 8453, reason: "not_configured" },
+      details: { chainId: 84532, reason: "not_configured" },
     });
     const status = await (await request.get(`${NOT_DEPLOYED_ORIGIN}/api/v1/status`)).json();
-    expect(status.data.registry).toMatchObject({ chainId: 8453, mode: "live", deployed: false, indexCount: null });
+    expect(status.data.registry).toMatchObject({ chainId: 84532, mode: "live", deployed: false, indexCount: null });
   });
 
   test("a deployed registry without indexes is an empty state, not the not-deployed state", async ({
