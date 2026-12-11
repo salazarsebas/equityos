@@ -1,0 +1,62 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg viewBox="0 0 960 500" width="960" height="500" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="verification-title verification-desc">
+<title id="verification-title">Verifying a published index version</title>
+<desc id="verification-desc">A reader takes the spec bytes, the stored hash, the stored constituents and the chain id from the IndexRegistry at one block and runs five checks: hash, well-formed JSON, canonical form, valid methodology on this chain, and composition equal to the calculation. A version is conformant only when all five pass.</desc>
+<defs><marker id="verification-arrow" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0, 8 3, 0 6" fill="#6e6e65"/></marker><marker id="verification-arrow-accent" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0, 8 3, 0 6" fill="#1d3fbf"/></marker><marker id="verification-arrow-start" markerWidth="8" markerHeight="6" refX="1" refY="3" orient="auto"><polygon points="8 0, 0 3, 8 6" fill="#6e6e65"/></marker><marker id="verification-arrow-accent-start" markerWidth="8" markerHeight="6" refX="1" refY="3" orient="auto"><polygon points="8 0, 0 3, 8 6" fill="#1d3fbf"/></marker></defs>
+<rect width="100%" height="100%" fill="#fafaf7"/>
+<rect x="24" y="36" width="912" height="112" rx="8" fill="#f3f3ef" stroke="#d9d9d2" stroke-width="1"/>
+<rect x="40" y="28" width="300.90000000000003" height="16" rx="2" fill="#fafaf7"/>
+<text x="190.45000000000002" y="40" fill="#6e6e65" font-size="10" font-family="'IBM Plex Mono', ui-monospace, 'SF Mono', Menlo, Consolas, monospace" text-anchor="middle" letter-spacing="1.2">READ FROM INDEXREGISTRY, ALL AT ONE BLOCK</text>
+<rect x="40" y="60" width="208" height="72" rx="6" fill="#ffffff" stroke="#6e6e65" stroke-width="0.8"/>
+<text x="54" y="82" fill="#171714" font-size="13" font-weight="600" font-family="'IBM Plex Mono', ui-monospace, 'SF Mono', Menlo, Consolas, monospace" text-anchor="start">specOf</text>
+<text x="54" y="98" fill="#55554d" font-size="11.5" font-family="'IBM Plex Sans', 'Helvetica Neue', Helvetica, Arial, system-ui, sans-serif" text-anchor="start">the spec bytes</text>
+<rect x="264" y="60" width="208" height="72" rx="6" fill="#ffffff" stroke="#6e6e65" stroke-width="0.8"/>
+<text x="278" y="82" fill="#171714" font-size="13" font-weight="600" font-family="'IBM Plex Mono', ui-monospace, 'SF Mono', Menlo, Consolas, monospace" text-anchor="start">getVersion</text>
+<text x="278" y="98" fill="#55554d" font-size="11.5" font-family="'IBM Plex Sans', 'Helvetica Neue', Helvetica, Arial, system-ui, sans-serif" text-anchor="start">the stored specHash</text>
+<rect x="488" y="60" width="208" height="72" rx="6" fill="#ffffff" stroke="#6e6e65" stroke-width="0.8"/>
+<text x="502" y="82" fill="#171714" font-size="13" font-weight="600" font-family="'IBM Plex Mono', ui-monospace, 'SF Mono', Menlo, Consolas, monospace" text-anchor="start">constituentsOf</text>
+<text x="502" y="98" fill="#55554d" font-size="11.5" font-family="'IBM Plex Sans', 'Helvetica Neue', Helvetica, Arial, system-ui, sans-serif" text-anchor="start">tokens and weights</text>
+<rect x="712" y="60" width="208" height="72" rx="6" fill="#ffffff" stroke="#6e6e65" stroke-width="0.8"/>
+<text x="726" y="82" fill="#171714" font-size="13" font-weight="600" font-family="'IBM Plex Mono', ui-monospace, 'SF Mono', Menlo, Consolas, monospace" text-anchor="start">eth_chainId</text>
+<text x="726" y="98" fill="#55554d" font-size="11.5" font-family="'IBM Plex Sans', 'Helvetica Neue', Helvetica, Arial, system-ui, sans-serif" text-anchor="start">the chain read from</text>
+<rect x="24" y="196" width="912" height="168" rx="8" fill="#f3f3ef" stroke="#d9d9d2" stroke-width="1"/>
+<rect x="40" y="188" width="363" height="16" rx="2" fill="#fafaf7"/>
+<text x="221.5" y="200" fill="#6e6e65" font-size="10" font-family="'IBM Plex Mono', ui-monospace, 'SF Mono', Menlo, Consolas, monospace" text-anchor="middle" letter-spacing="1.2">CHECKS C1 TO C5  ·  @EQUITYOS/CORE, PURE FUNCTIONS</text>
+<rect x="40" y="220" width="164" height="96" rx="6" fill="#ffffff" stroke="#6e6e65" stroke-width="0.8"/>
+<text x="54" y="242" fill="#171714" font-size="13" font-weight="600" font-family="'IBM Plex Sans', 'Helvetica Neue', Helvetica, Arial, system-ui, sans-serif" text-anchor="start">C1  Hash matches</text>
+<text x="54" y="258" fill="#55554d" font-size="10.5" font-family="'IBM Plex Mono', ui-monospace, 'SF Mono', Menlo, Consolas, monospace" text-anchor="start">keccak256(bytes)</text>
+<text x="54" y="274" fill="#55554d" font-size="11.5" font-family="'IBM Plex Sans', 'Helvetica Neue', Helvetica, Arial, system-ui, sans-serif" text-anchor="start">equals specHash</text>
+<path d="M204 268 L220 268" fill="none" stroke="#6e6e65" stroke-width="1.1" marker-end="url(#verification-arrow)"/>
+<rect x="220" y="220" width="164" height="96" rx="6" fill="#ffffff" stroke="#6e6e65" stroke-width="0.8"/>
+<text x="234" y="242" fill="#171714" font-size="13" font-weight="600" font-family="'IBM Plex Sans', 'Helvetica Neue', Helvetica, Arial, system-ui, sans-serif" text-anchor="start">C2  Well-formed</text>
+<text x="234" y="258" fill="#55554d" font-size="11.5" font-family="'IBM Plex Sans', 'Helvetica Neue', Helvetica, Arial, system-ui, sans-serif" text-anchor="start">UTF-8, one JSON value,</text>
+<text x="234" y="274" fill="#55554d" font-size="11.5" font-family="'IBM Plex Sans', 'Helvetica Neue', Helvetica, Arial, system-ui, sans-serif" text-anchor="start">no repeated property</text>
+<path d="M384 268 L400 268" fill="none" stroke="#6e6e65" stroke-width="1.1" marker-end="url(#verification-arrow)"/>
+<rect x="400" y="220" width="164" height="96" rx="6" fill="#ffffff" stroke="#6e6e65" stroke-width="0.8"/>
+<text x="414" y="242" fill="#171714" font-size="13" font-weight="600" font-family="'IBM Plex Sans', 'Helvetica Neue', Helvetica, Arial, system-ui, sans-serif" text-anchor="start">C3  Canonical form</text>
+<text x="414" y="258" fill="#55554d" font-size="11.5" font-family="'IBM Plex Sans', 'Helvetica Neue', Helvetica, Arial, system-ui, sans-serif" text-anchor="start">Bytes equal the JCS</text>
+<text x="414" y="274" fill="#55554d" font-size="11.5" font-family="'IBM Plex Sans', 'Helvetica Neue', Helvetica, Arial, system-ui, sans-serif" text-anchor="start">form of what they parse to</text>
+<path d="M564 268 L580 268" fill="none" stroke="#6e6e65" stroke-width="1.1" marker-end="url(#verification-arrow)"/>
+<rect x="580" y="220" width="164" height="96" rx="6" fill="#ffffff" stroke="#6e6e65" stroke-width="0.8"/>
+<text x="594" y="242" fill="#171714" font-size="13" font-weight="600" font-family="'IBM Plex Sans', 'Helvetica Neue', Helvetica, Arial, system-ui, sans-serif" text-anchor="start">C4  Valid methodology</text>
+<text x="594" y="258" fill="#55554d" font-size="11.5" font-family="'IBM Plex Sans', 'Helvetica Neue', Helvetica, Arial, system-ui, sans-serif" text-anchor="start">equityos.index/1 rules</text>
+<text x="594" y="274" fill="#55554d" font-size="11.5" font-family="'IBM Plex Sans', 'Helvetica Neue', Helvetica, Arial, system-ui, sans-serif" text-anchor="start">pass; chainId matches</text>
+<path d="M744 268 L760 268" fill="none" stroke="#6e6e65" stroke-width="1.1" marker-end="url(#verification-arrow)"/>
+<rect x="760" y="220" width="164" height="96" rx="6" fill="#ffffff" stroke="#6e6e65" stroke-width="0.8"/>
+<text x="774" y="242" fill="#171714" font-size="13" font-weight="600" font-family="'IBM Plex Sans', 'Helvetica Neue', Helvetica, Arial, system-ui, sans-serif" text-anchor="start">C5  Weights match</text>
+<text x="774" y="258" fill="#55554d" font-size="11.5" font-family="'IBM Plex Sans', 'Helvetica Neue', Helvetica, Arial, system-ui, sans-serif" text-anchor="start">Stored tokens and weights</text>
+<text x="774" y="274" fill="#55554d" font-size="11.5" font-family="'IBM Plex Sans', 'Helvetica Neue', Helvetica, Arial, system-ui, sans-serif" text-anchor="start">equal equityos.calc/1</text>
+<text x="40" y="340" fill="#55554d" font-size="11" font-family="'IBM Plex Sans', 'Helvetica Neue', Helvetica, Arial, system-ui, sans-serif" text-anchor="start">C1 and C2 always run. C3 needs C2, C4 needs C3, C5 needs C4. A check whose requirement failed is</text>
+<text x="40" y="355" fill="#55554d" font-size="11" font-family="'IBM Plex Sans', 'Helvetica Neue', Helvetica, Arial, system-ui, sans-serif" text-anchor="start">skipped, never a pass. The result depends only on these four values, so it never changes for a version.</text>
+<path d="M480 132 L480 196" fill="none" stroke="#6e6e65" stroke-width="1.1" marker-end="url(#verification-arrow)"/>
+<rect x="40" y="392" width="432" height="56" rx="6" fill="#e6f2ea" stroke="#0b6e3b" stroke-width="1.2"/>
+<text x="54" y="414" fill="#0b6e3b" font-size="13" font-weight="600" font-family="'IBM Plex Sans', 'Helvetica Neue', Helvetica, Arial, system-ui, sans-serif" text-anchor="start">Conformant: all five pass</text>
+<text x="54" y="430" fill="#55554d" font-size="11.5" font-family="'IBM Plex Sans', 'Helvetica Neue', Helvetica, Arial, system-ui, sans-serif" text-anchor="start">The page, the API and the SDK may show its name and weights</text>
+<rect x="488" y="392" width="432" height="56" rx="6" fill="#faf0d9" stroke="#8a5a00" stroke-width="1.2"/>
+<text x="502" y="414" fill="#171714" font-size="13" font-weight="600" font-family="'IBM Plex Sans', 'Helvetica Neue', Helvetica, Arial, system-ui, sans-serif" text-anchor="start">Not conformant</text>
+<text x="502" y="430" fill="#55554d" font-size="11.5" font-family="'IBM Plex Sans', 'Helvetica Neue', Helvetica, Arial, system-ui, sans-serif" text-anchor="start">Only the onchain facts and the report are shown, nothing computed</text>
+<path d="M884 316 L884 372 L256 372 L256 392" fill="none" stroke="#6e6e65" stroke-width="1.1" marker-end="url(#verification-arrow)"/>
+<path d="M704 372 L704 392" fill="none" stroke="#6e6e65" stroke-width="1.1" marker-end="url(#verification-arrow)"/>
+<text x="40" y="478" fill="#171714" font-size="11" font-family="'IBM Plex Sans', 'Helvetica Neue', Helvetica, Arial, system-ui, sans-serif" text-anchor="start" font-weight="600">Run it three ways:</text>
+<text x="150" y="478" fill="#55554d" font-size="11" font-family="'IBM Plex Sans', 'Helvetica Neue', Helvetica, Arial, system-ui, sans-serif" text-anchor="start">the index page  ·  verifyIndexVersion of the SDK (eth_call only)  ·  cast and keccak, for C1 by hand</text>
+</svg>
