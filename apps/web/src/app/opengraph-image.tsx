@@ -19,6 +19,8 @@ const PAGE = "#fafaf7";
 const INK = "#171714";
 const SECONDARY = "#55554d";
 const RULE = "#d9d9d2";
+/** Accent arm of the mark, as in `src/app/icon.svg`. */
+const WEIGHT = "#93a8ff";
 
 /** Typographic card for link previews. It states what the product is and carries no figure. */
 export default async function OpenGraphImage() {
@@ -37,7 +39,16 @@ export default async function OpenGraphImage() {
         fontFamily: "IBM Plex Mono",
       }}
     >
-      <div style={{ display: "flex", fontSize: 32, fontWeight: 500 }}>{site.name}</div>
+      <div style={{ display: "flex", alignItems: "center", gap: 20, fontSize: 32, fontWeight: 500 }}>
+        <svg width="48" height="48" viewBox="0 0 32 32" aria-hidden="true">
+          <rect width="32" height="32" rx="7" fill={INK} />
+          <rect x="7" y="7" width="3.5" height="18" rx="1" fill={PAGE} />
+          <rect x="12.5" y="7" width="12.5" height="4" rx="1" fill={PAGE} />
+          <rect x="12.5" y="14" width="7.5" height="4" rx="1" fill={WEIGHT} />
+          <rect x="12.5" y="21" width="10" height="4" rx="1" fill={PAGE} />
+        </svg>
+        {site.name}
+      </div>
       <div style={{ display: "flex", fontSize: 60, fontWeight: 500, lineHeight: 1.15, letterSpacing: "-0.02em" }}>
         Open, verifiable indexes for tokenized stocks on Base
       </div>

@@ -1,4 +1,9 @@
-<h1 align="center">EquityOS</h1>
+<h1 align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="docs/brand/logo-dark.svg">
+    <img alt="EquityOS" src="docs/brand/logo.svg" height="64">
+  </picture>
+</h1>
 
 <h3 align="center">Open, verifiable indexes for tokenized stocks on Base.</h3>
 
