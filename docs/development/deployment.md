@@ -320,7 +320,7 @@ needs a new deployment.
 | `NEXT_PUBLIC_BASE_SEPOLIA_RPC_URL`     | Yes                                   | Browser: Base Sepolia reads; CSP `connect-src`                               | Public     |
 | `NEXT_PUBLIC_WALLETCONNECT_PROJECT_ID` | Optional                              | Browser: enables WalletConnect and its CSP hosts                             | Public     |
 | `EQUITYOS_LOG_CHUNK_BLOCKS`            | Optional                              | Server: blocks per `eth_getLogs` request (default 2000)                      | Public     |
-| `EQUITYOS_EXCLUDED_ACCOUNTS`           | Optional                              | Server: accounts the network metrics show apart                              | Public     |
+| `EQUITYOS_EXCLUDED_ACCOUNTS`           | Optional, `<address>=<label>,...`     | Server: accounts the network metrics show apart                              | Public     |
 | `KYBERSWAP_CLIENT_ID`                  | Optional                              | Server: client id sent to the aggregator (default `equityos`)                | Public     |
 | `MARKET_REPLAY_DIR`                    | Never                                 | Browser tests only                                                           | Not set    |
 | `REGISTRY_REPLAY_DIR`                  | Never                                 | Browser tests only                                                           | Not set    |
@@ -336,7 +336,8 @@ server, Vercel or `next start`. It refuses to serve when `BASE_RPC_URL`, `NEXT_P
 `NEXT_PUBLIC_BASE_RPC_URL` or `NEXT_PUBLIC_BASE_SEPOLIA_RPC_URL` is missing or not a URL, when the site URL is not
 an https origin, when a replay variable or the test flag is set, when `EQUITYOS_CHAIN_ID` is unsupported or names
 the local chain, when Base Sepolia has no `EQUITYOS_RPC_URL`, and when `EQUITYOS_REQUIRE_REGISTRY=true` while the
-deployment map records no registry on the chain. Each problem is logged on one line, by variable name and never
+deployment map records no registry on the chain, and when `EQUITYOS_EXCLUDED_ACCOUNTS` has an entry that is not
+`<address>=<label>` or lists an address twice. Each problem is logged on one line, by variable name and never
 with its value:
 
 ```text

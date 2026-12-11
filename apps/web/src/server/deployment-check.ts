@@ -2,6 +2,7 @@ import "server-only";
 import { DEPLOYMENTS, type Deployment, LOCAL_CHAIN_ID, type SupportedChainId } from "@equityos/contracts-abi";
 import { resolveBaseRpcUrl } from "./market/config";
 import { REPLAY_VARIABLE } from "./market/replay";
+import { EXCLUDED_ACCOUNTS_VARIABLE, parseExcludedAccounts } from "./network/exclusions";
 import { resolveChainId, resolveRegistryRpcUrl } from "./registry/config";
 import { REGISTRY_REPLAY_VARIABLE } from "./registry/replay";
 
@@ -26,6 +27,7 @@ export interface DeploymentEnvironment {
   readonly NEXT_PUBLIC_SITE_URL?: string | undefined;
   readonly NEXT_PUBLIC_BASE_RPC_URL?: string | undefined;
   readonly NEXT_PUBLIC_BASE_SEPOLIA_RPC_URL?: string | undefined;
+  readonly EQUITYOS_EXCLUDED_ACCOUNTS?: string | undefined;
 }
 
 /**
@@ -151,6 +153,16 @@ export function checkDeploymentConfiguration(
       REQUIRE_REGISTRY_VARIABLE,
       `is true, and the deployment map records no registry on EQUITYOS_CHAIN_ID ${chainId}`,
     );
+  }
+
+  try {
+    parseExcludedAccounts(env.EQUITYOS_EXCLUDED_ACCOUNTS);
+  } catch (error) {
+    const message = error instanceof Error ? error.message : "";
+    const problem = message.startsWith(`${EXCLUDED_ACCOUNTS_VARIABLE} `)
+      ? message.slice(EXCLUDED_ACCOUNTS_VARIABLE.length + 1)
+      : "is not a valid list of <address>=<label> entries";
+    add(EXCLUDED_ACCOUNTS_VARIABLE, problem);
   }
 
   const siteUrl = env.NEXT_PUBLIC_SITE_URL?.trim() ?? "";

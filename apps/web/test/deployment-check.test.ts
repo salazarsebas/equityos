@@ -116,6 +116,19 @@ describe("checkDeploymentConfiguration", () => {
     expect(variables({ ...COMPLETE, EQUITYOS_REQUIRE_REGISTRY: "false" })).toEqual([]);
     expect(variables({ ...COMPLETE, EQUITYOS_REQUIRE_REGISTRY: "yes" })).toEqual(["EQUITYOS_REQUIRE_REGISTRY"]);
   });
+
+  test("refuses excluded accounts the network metrics could not parse, and accepts labelled ones", () => {
+    const team = "0x00000000000000000000000000000000000000aa";
+    const other = "0x00000000000000000000000000000000000000bb";
+    expect(variables({ ...COMPLETE, EQUITYOS_EXCLUDED_ACCOUNTS: `${team}=Team, ${other}=Operator` })).toEqual([]);
+    expect(variables({ ...COMPLETE, EQUITYOS_EXCLUDED_ACCOUNTS: "" })).toEqual([]);
+    for (const value of [team, `${team}=`, "not-an-address=Team", `${team}=Team,${team}=Again`]) {
+      expect(variables({ ...COMPLETE, EQUITYOS_EXCLUDED_ACCOUNTS: value })).toEqual(["EQUITYOS_EXCLUDED_ACCOUNTS"]);
+    }
+    const [problem] = checkDeploymentConfiguration({ ...COMPLETE, EQUITYOS_EXCLUDED_ACCOUNTS: team });
+    expect(problem?.problem).toBe("has an entry that is not <address>=<label>");
+    expect(problem?.problem).not.toContain(team);
+  });
 });
 
 describe("assertDeploymentConfiguration", () => {
