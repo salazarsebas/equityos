@@ -42,11 +42,11 @@ The API needs no key. `baseUrl` is the origin of a deployment; `/api/v1` is appe
 import { INDEX_REGISTRY_ADDRESS, verifyIndexVersion } from "@equityos/sdk";
 
 const result = await verifyIndexVersion({
-  chainId: 31337,
+  chainId: 8453,
   registry: INDEX_REGISTRY_ADDRESS,
-  indexId: "0xd622e2a5c14a9c3da33be82cea76e20adeaf4a26ca46413ee21307d2c850d610",
-  version: 2,
-  rpcUrl: "http://127.0.0.1:8545",
+  indexId: "0xe2582a87f23f44f0173a87ad47bede2548258bb211a3169d1a58fcdd08c44f17", // Large Technology Equal Weight
+  version: 1,
+  rpcUrl: "https://mainnet.base.org",
 });
 result.conformant; // true only if checks C1 to C5 all pass
 result.checks; //     each with status pass, fail or skipped, a stable code and a reason
@@ -58,8 +58,9 @@ choose, all at one block, and runs the checks of the methodology spec on them. I
 another chain than `chainId`. Pass `publicClient` instead of `rpcUrl` to use a viem `PublicClient`, or any object
 with `getChainId`, `getBlockNumber`, `getCode` and `call`.
 
-The registry is deployed on a local development chain only today. The example above runs against a local Anvil
-node after `bun run contracts:deploy:local` and `bun run seed:local`. On Base mainnet the function throws
+The registry is deployed on Base mainnet (chain 8453) from block 68,906,842, so the example above runs against any
+Base mainnet RPC endpoint; a local Anvil node seeded with `bun run contracts:deploy:local` and
+`bun run seed:local` works the same with `chainId: 31337`. On a chain without a registry, such as Base Sepolia, the function throws
 `RegistryReadError` with the code `registry_not_deployed`.
 
 ## The client

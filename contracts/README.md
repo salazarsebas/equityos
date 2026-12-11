@@ -187,7 +187,7 @@ Sepolia or locally. Calling `deploy(bool)` directly with `--sig` is the same opt
 
 Both contracts are deployed on Base mainnet (chain 8453) from block 68,906,842, at `IndexRegistry`
 `0x4BD4D49A9C88f75FB97674488E23A7Fa59F9506c` and `RebalanceLog` `0x593449aeF0Efc05528D3BC7bE9eb8d99e39AA41c`, with
-their source verified on Sourcify with an exact match. Neither is deployed on Base Sepolia. The full runbook, with verification on Basescan or Sourcify
+their source verified on Basescan and on Sourcify with an exact match. Neither is deployed on Base Sepolia. The full runbook, with verification on Basescan or Sourcify
 and the post-deployment checks of `script/check-deployment.sh`, is
 [docs/development/deployment.md](../docs/development/deployment.md). Before a live deployment:
 

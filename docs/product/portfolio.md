@@ -113,8 +113,8 @@ missing: a wallet to connect, or a connected wallet that is another address.
 "Executions from this browser" lists earlier executions of the account on the plan's network, with their hashes
 linked to that network's explorer, the index version, the result and where a run stopped. It is stored only in this browser's local storage, under a versioned key, and the page says so.
 
-Execution is on Base mainnet. The rebalance log is not deployed there, so no attestation is recorded on Base, and
-the review says so.
+Execution is on Base mainnet, where `RebalanceLog` is deployed, so a completed plan ends with a `recordRebalance`
+call that attests the account, the index and the version.
 
 ## Without JavaScript
 
