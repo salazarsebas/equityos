@@ -36,6 +36,7 @@ const LIVE_CONFIRMATIONS = 12n;
 export interface RegistryEnvironment extends MarketEnvironment {
   readonly EQUITYOS_CHAIN_ID?: string | undefined;
   readonly EQUITYOS_RPC_URL?: string | undefined;
+  readonly BASE_REGISTRY_RPC_URL?: string | undefined;
   readonly EQUITYOS_LOG_CHUNK_BLOCKS?: string | undefined;
 }
 
@@ -69,7 +70,9 @@ export function resolveChainId(env: RegistryEnvironment = process.env): Supporte
 /**
  * Resolves the RPC endpoint of the registry chain.
  *
- * - Base mainnet (8453) is read through `BASE_RPC_URL`, with the rules of the market data layer.
+ * - Base mainnet (8453) is read through `BASE_REGISTRY_RPC_URL` when it is set, otherwise through `BASE_RPC_URL`,
+ *   with the rules of the market data layer. The separate endpoint exists for the event scan: a provider plan can
+ *   limit the block range of `eth_getLogs` far below what the scan needs while serving every other call.
  * - Any other chain is read through `EQUITYOS_RPC_URL`. A local chain (31337) defaults to
  *   `http://127.0.0.1:8545`, Base Sepolia (84532) to its public endpoint outside production.
  *
@@ -80,6 +83,13 @@ export function resolveChainId(env: RegistryEnvironment = process.env): Supporte
  */
 export function resolveRegistryRpcUrl(chainId: number, env: RegistryEnvironment = process.env): string {
   if (chainId === BASE_MAINNET_CHAIN_ID) {
+    const registry = env.BASE_REGISTRY_RPC_URL?.trim() ?? "";
+    if (registry !== "") {
+      if (!URL.canParse(registry) || !/^https?:$/.test(new URL(registry).protocol)) {
+        throw new RegistryConfigurationError("BASE_REGISTRY_RPC_URL", "is not an http or https URL");
+      }
+      return registry;
+    }
     try {
       return resolveBaseRpcUrl(env);
     } catch (cause) {

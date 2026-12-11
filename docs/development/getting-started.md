@@ -101,19 +101,20 @@ only the mutants whose code or covering tests changed since. Commit the updated 
 
 ## Environment
 
-| Variable                               | Used by    | Purpose                                                                                |
-| -------------------------------------- | ---------- | -------------------------------------------------------------------------------------- |
-| `NEXT_PUBLIC_SITE_URL`                 | `apps/web` | Public origin for canonical URLs, `robots.txt` and the sitemap. Defaults to localhost. |
-| `BASE_RPC_URL`                         | `apps/web` | Base mainnet JSON-RPC endpoint for server-side market data. Required in production.    |
-| `EQUITYOS_CHAIN_ID`                    | `apps/web` | Chain the index registry is read from: 8453 (default), 84532 or 31337.                 |
-| `EQUITYOS_RPC_URL`                     | `apps/web` | JSON-RPC endpoint of the registry chain when it is 84532 or 31337.                     |
-| `EQUITYOS_LOG_CHUNK_BLOCKS`            | `apps/web` | Blocks per `eth_getLogs` request of the registry event scan. Defaults to 2000.         |
-| `EQUITYOS_REQUIRE_REGISTRY`            | `apps/web` | `true`: a production server refuses to start if the map has no registry on the chain.  |
-| `KYBERSWAP_CLIENT_ID`                  | `apps/web` | `x-client-id` sent to the KyberSwap API for execution plans. Defaults to `equityos`.   |
-| `NEXT_PUBLIC_BASE_RPC_URL`             | `apps/web` | Base mainnet JSON-RPC endpoint the browser reads balances from. Set it in production.  |
-| `NEXT_PUBLIC_BASE_SEPOLIA_RPC_URL`     | `apps/web` | Base Sepolia JSON-RPC endpoint for the browser. Set it in production.                  |
-| `NEXT_PUBLIC_ANVIL_RPC_URL`            | `apps/web` | Local Anvil endpoint, development builds only. Defaults to `http://127.0.0.1:8545`.    |
-| `NEXT_PUBLIC_WALLETCONNECT_PROJECT_ID` | `apps/web` | Enables the WalletConnect option of the connect dialog. Unset: the option is absent.   |
+| Variable                               | Used by    | Purpose                                                                                         |
+| -------------------------------------- | ---------- | ----------------------------------------------------------------------------------------------- |
+| `NEXT_PUBLIC_SITE_URL`                 | `apps/web` | Public origin for canonical URLs, `robots.txt` and the sitemap. Defaults to localhost.          |
+| `BASE_RPC_URL`                         | `apps/web` | Base mainnet JSON-RPC endpoint for server-side market data. Required in production.             |
+| `EQUITYOS_CHAIN_ID`                    | `apps/web` | Chain the index registry is read from: 8453 (default), 84532 or 31337.                          |
+| `BASE_REGISTRY_RPC_URL`                | `apps/web` | Optional Base mainnet endpoint of the registry reads and event scan, instead of `BASE_RPC_URL`. |
+| `EQUITYOS_RPC_URL`                     | `apps/web` | JSON-RPC endpoint of the registry chain when it is 84532 or 31337.                              |
+| `EQUITYOS_LOG_CHUNK_BLOCKS`            | `apps/web` | Blocks per `eth_getLogs` request of the registry event scan. Defaults to 2000.                  |
+| `EQUITYOS_REQUIRE_REGISTRY`            | `apps/web` | `true`: a production server refuses to start if the map has no registry on the chain.           |
+| `KYBERSWAP_CLIENT_ID`                  | `apps/web` | `x-client-id` sent to the KyberSwap API for execution plans. Defaults to `equityos`.            |
+| `NEXT_PUBLIC_BASE_RPC_URL`             | `apps/web` | Base mainnet JSON-RPC endpoint the browser reads balances from. Set it in production.           |
+| `NEXT_PUBLIC_BASE_SEPOLIA_RPC_URL`     | `apps/web` | Base Sepolia JSON-RPC endpoint for the browser. Set it in production.                           |
+| `NEXT_PUBLIC_ANVIL_RPC_URL`            | `apps/web` | Local Anvil endpoint, development builds only. Defaults to `http://127.0.0.1:8545`.             |
+| `NEXT_PUBLIC_WALLETCONNECT_PROJECT_ID` | `apps/web` | Enables the WalletConnect option of the connect dialog. Unset: the option is absent.            |
 
 `apps/web/.env.example` lists the variables. A production server (`next start` or Vercel) checks them at startup
 and refuses to serve when a required one is missing or two contradict each other; the production checklist is in

@@ -86,6 +86,22 @@ describe("resolveRegistryRpcUrl", () => {
     expect(attempt).toThrow(/^BASE_RPC_URL /);
   });
 
+  test("Base mainnet reads the registry through BASE_REGISTRY_RPC_URL when it is set", () => {
+    const env = {
+      NODE_ENV: "production",
+      BASE_RPC_URL: "https://market.example/v1",
+      BASE_REGISTRY_RPC_URL: " https://logs.example ",
+    };
+    expect(resolveRegistryRpcUrl(8453, env)).toBe("https://logs.example");
+    expect(resolveRegistryRpcUrl(8453, { ...env, BASE_REGISTRY_RPC_URL: " " })).toBe("https://market.example/v1");
+    expect(resolveRegistryRpcUrl(84_532, { ...env, EQUITYOS_RPC_URL: "https://sepolia.example" })).toBe(
+      "https://sepolia.example",
+    );
+    expect(() => resolveRegistryRpcUrl(8453, { ...env, BASE_REGISTRY_RPC_URL: "ws://logs.example" })).toThrow(
+      "BASE_REGISTRY_RPC_URL is not an http or https URL",
+    );
+  });
+
   test("a local chain defaults to the Anvil endpoint, also in production", () => {
     expect(resolveRegistryRpcUrl(31_337, { NODE_ENV: "production" })).toBe("http://127.0.0.1:8545");
     const custom = { EQUITYOS_RPC_URL: " http://127.0.0.1:9000 ", BASE_RPC_URL: "https://rpc.example" };
