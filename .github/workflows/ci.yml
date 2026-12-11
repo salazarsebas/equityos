@@ -77,6 +77,16 @@ jobs:
       - name: Smoke test
         run: bun run test:e2e
 
+      # On failure, keep Playwright's output: traces, and for the visual spec the expected, actual and diff images,
+      # which are rendered on this Linux runner and can replace a stale baseline after review.
+      - name: Upload Playwright results
+        if: failure()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: playwright-results
+          path: apps/web/test-results
+          retention-days: 7
+
       # Mobile Lighthouse on the landing page, the explorer and an index page, with the replayed data: performance
       # at least 95, the other categories 100, LCP, CLS and TBT under their ceilings. See
       # docs/development/performance.md.
