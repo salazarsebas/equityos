@@ -61,12 +61,38 @@ export const PLAN_TTL_SECONDS = PLAN_LIFETIME_SECONDS;
 /** A route's deadline may exceed the plan's expiry by at most this many seconds, the clock skew allowed. */
 export const DEADLINE_TOLERANCE_SECONDS = ROUTE_DEADLINE_TOLERANCE_SECONDS;
 /**
- * Most legs one plan quotes: five. Each takes two provider requests, and the keyless limit is 10 requests per
- * 10 seconds, so a larger plan could not be quoted within one window.
+ * Most legs one plan quotes: ten. Each takes two provider requests and the budget refills at one request per
+ * second, so ten legs need at most 20 seconds of refill even from an empty budget, which fits in
+ * `QUOTE_PACING_SECONDS`. Ten legs cover an index of ten constituents bought from cash.
  */
-export const MAX_EXECUTION_LEGS = 5;
-/** Legs quoted at the same time. The budget is taken before quoting, so concurrency never exceeds it. */
+export const MAX_EXECUTION_LEGS = 10;
+/** Legs quoted at the same time. Each leg takes its share of the budget before its first request. */
 export const QUOTE_CONCURRENCY = 2;
+/**
+ * Longest a plan waits for the provider budget to refill, 25 seconds from the start of quoting. A leg whose
+ * budget would only be available later fails the plan with `ProviderRateLimitedError`. Every quote is therefore
+ * taken within 25 seconds of the first, well inside the plan's lifetime, and all of them carry one deadline.
+ */
+export const QUOTE_PACING_SECONDS = 25;
+
+/** Waits `ms` milliseconds, or rejects with `DeadlineExceededError` as soon as `signal` is aborted. */
+export function sleep(ms: number, signal: AbortSignal): Promise<void> {
+  return new Promise((resolve, reject) => {
+    if (signal.aborted) {
+      reject(new DeadlineExceededError());
+      return;
+    }
+    const onAbort = () => {
+      clearTimeout(timer);
+      reject(new DeadlineExceededError());
+    };
+    const timer = setTimeout(() => {
+      signal.removeEventListener("abort", onAbort);
+      resolve();
+    }, ms);
+    signal.addEventListener("abort", onAbort, { once: true });
+  });
+}
 
 /** The provider's limit, or the deployment's budget of provider requests, does not allow quoting the plan now. */
 export class ProviderRateLimitedError extends Error {
@@ -126,6 +152,8 @@ export interface ExecutionDependencies {
   };
   /** Aborted when the request being served reaches its overall deadline. */
   readonly signal: AbortSignal;
+  /** Waits for the provider budget to refill. Defaults to `sleep`. */
+  readonly sleep?: (ms: number, signal: AbortSignal) => Promise<void>;
 }
 
 export interface QuotedLeg {
@@ -340,13 +368,26 @@ export async function buildExecutionPlan(
   for (const [index, leg] of legs.entries()) checks.push(freshnessCheck(leg.priceStatus, leg.token, index));
   if (verdict(checks, input.allowUnsimulated).blocking.length > 0) return finish();
 
-  // The whole plan's provider requests are taken from the budget before the first one is sent.
-  const budget = deps.providerBudget.take(legs.length * deps.provider.requestsPerQuote);
-  if (!budget.ok) throw new ProviderRateLimitedError(budget.retryAfterSeconds);
   const startedAt = deps.now();
   const deadline = startedAt + PLAN_TTL_SECONDS;
+  const pacingEnd = startedAt + QUOTE_PACING_SECONDS;
+  const wait = deps.sleep ?? sleep;
+  // Each leg takes its own requests from the budget before its first one is sent. When the budget is short the
+  // leg waits for the refill, unless the wait would end after the pacing window: then the plan fails fast.
+  const acquire = async () => {
+    for (;;) {
+      ensureTime();
+      const taken = deps.providerBudget.take(deps.provider.requestsPerQuote);
+      if (taken.ok) return;
+      if (deps.now() + taken.retryAfterSeconds > pacingEnd) {
+        throw new ProviderRateLimitedError(taken.retryAfterSeconds);
+      }
+      await wait(taken.retryAfterSeconds * 1000, deps.signal);
+    }
+  };
   const context = { signal: deps.signal, takeRetry: () => deps.providerBudget.take(1).ok };
   const answers = await mapBounded(legs, QUOTE_CONCURRENCY, async (leg) => {
+    await acquire();
     const request: QuoteRequest = {
       tokenIn: leg.tokenIn,
       tokenOut: leg.tokenOut,
