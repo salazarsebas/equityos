@@ -2,8 +2,9 @@ import { describe, expect, test } from "bun:test";
 import { type Address, decodeFunctionData, encodeFunctionData, type Hex, parseAbi, toFunctionSelector } from "viem";
 import {
   ALLOWED_FLAGS,
-  isExactApproval,
   EXECUTOR_DATA_HEADER,
+  EXECUTOR_DATA_HEADERS,
+  isExactApproval,
   KYBERSWAP_EXECUTOR,
   KYBERSWAP_ROUTER,
   kyberswapRouterAbi,
@@ -166,7 +167,18 @@ describe("verifyQuote on recorded calldata", () => {
       reason: "calldata_mismatch",
       detail: "executorRecipient",
     });
+    expect(
+      withData(executorData(request.account, 1_800_000_000, 20, "0xf4c1ae63429721186af767dcd0d485d00ecfd5d2")),
+    ).toMatchObject({ status: "ok", quote: { deadline: 1_800_000_000 } });
+    expect(
+      withData(
+        executorData("0x000000000000000000000000000000000000dead", request.deadline, 20, EXECUTOR_DATA_HEADERS[1]),
+      ),
+    ).toMatchObject({ reason: "calldata_mismatch", detail: "executorRecipient" });
     const unrecognized = { status: "failed", reason: "executor_data_unrecognized", detail: "layout" } as const;
+    expect(
+      withData(executorData(request.account, request.deadline, 20, "0x12345678429721186af767dcd0d485d00ecfd5d2")),
+    ).toEqual(unrecognized);
     expect(withData(executorData(request.account, request.deadline, 16))).toEqual(unrecognized);
     expect(withData(`0xd7a5c6b5${executorData(request.account, request.deadline).slice(10 + 32)}`)).toEqual(
       unrecognized,

@@ -10,9 +10,6 @@ import {
   type Hex,
   parseAbi,
 } from "viem";
-import type { ExecutionLeg } from "../../src/server/execution/plan";
-import type { ProviderQuote, QuoteProvider, QuoteRequest } from "../../src/server/execution/provider";
-import { POLICY_SCOPES, preTradeAbi } from "../../src/server/execution/reads";
 import {
   EXECUTOR_DATA_HEADER,
   KYBERSWAP_EXECUTOR,
@@ -20,6 +17,9 @@ import {
   kyberswapRouterAbi,
   minimumAmountOut,
 } from "../../src/lib/execution/calldata";
+import type { ExecutionLeg } from "../../src/server/execution/plan";
+import type { ProviderQuote, QuoteProvider, QuoteRequest } from "../../src/server/execution/provider";
+import { POLICY_SCOPES, preTradeAbi } from "../../src/server/execution/reads";
 import type { ExecutionClient } from "../../src/server/execution/simulate";
 import { b20AssetAbi } from "../../src/server/market/abis";
 import { USDC_ADDRESS } from "../../src/server/market/balances";
@@ -97,12 +97,17 @@ export interface ConstructedQuoteOptions {
  * Executor data in the layout recorded from the provider: the header, then 32-byte words, the 9th the recipient
  * and the 17th the deadline. Constructed, not a provider answer.
  */
-export function executorData(recipient: Address, deadline: number | bigint, words = 20): Hex {
+export function executorData(
+  recipient: Address,
+  deadline: number | bigint,
+  words = 20,
+  header: Hex = EXECUTOR_DATA_HEADER,
+): Hex {
   const body = Array.from({ length: words }, (_, index) => {
     const value = index === 8 ? BigInt(recipient) : index === 16 ? BigInt(deadline) : 0n;
     return value.toString(16).padStart(64, "0");
   });
-  return `${EXECUTOR_DATA_HEADER}${body.join("")}`;
+  return `${header}${body.join("")}`;
 }
 
 /** Router calldata for a request, in the shape the real router takes. Constructed, not a provider answer. */

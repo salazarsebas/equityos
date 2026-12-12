@@ -79,12 +79,17 @@ export const SWAP_SELECTOR: Hex = toFunctionSelector(kyberswapRouterAbi[0]);
 export const ALLOWED_FLAGS: ReadonlySet<bigint> = new Set([0x200n]);
 
 /**
- * The first 20 bytes of every executor data recorded: the executor selector `0xd7a5c6b5` and a constant
- * 16-byte prefix. The executor's source is not published, so its layout is known only from the answers: after
- * this header come 32-byte words, the 9th of which is the recipient and the 17th the deadline. An answer
- * whose executor data does not start with this header is refused.
+ * The first 20 bytes of every executor data recorded: an executor selector and a constant 16-byte prefix. The
+ * executor's source is not published, so its layout is known only from the answers: after the header come
+ * 32-byte words, the 9th of which is the recipient and the 17th the deadline. Two headers are recorded, the
+ * original `0xd7a5c6b5` one and the `0xf4c1ae63` one the provider answers with since December 2026, with the
+ * recipient and the deadline at the same words. An answer whose executor data starts with neither is refused.
  */
 export const EXECUTOR_DATA_HEADER: Hex = "0xd7a5c6b52756e795f680b0f7e0c2f21281dde6ef";
+export const EXECUTOR_DATA_HEADERS: readonly Hex[] = [
+  EXECUTOR_DATA_HEADER,
+  "0xf4c1ae63429721186af767dcd0d485d00ecfd5d2",
+];
 const EXECUTOR_RECIPIENT_WORD = 8;
 const EXECUTOR_DEADLINE_WORD = 16;
 
@@ -237,7 +242,7 @@ export function verifyQuote(
   const recipient = executorWord(targetData, EXECUTOR_RECIPIENT_WORD);
   const deadline = executorWord(targetData, EXECUTOR_DEADLINE_WORD);
   if (
-    !targetData.startsWith(EXECUTOR_DATA_HEADER) ||
+    !EXECUTOR_DATA_HEADERS.some((header) => targetData.startsWith(header)) ||
     recipient === null ||
     deadline === null ||
     deadline > BigInt(Number.MAX_SAFE_INTEGER)
