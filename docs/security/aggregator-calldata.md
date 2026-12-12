@@ -92,10 +92,12 @@ function, flags value or executor data layout is refused until the allowlist is 
 
 ## Operational notes
 
-- Each request quotes up to 5 legs, two provider requests each, taken from a per-instance budget of 10 per 10
-  seconds before the first is sent. Each address may ask for 3 plans at once, then one every 20 seconds. Both
-  limits are per server instance; a deployment should also limit the route in front of the app.
-- A request has 20 seconds; past that it answers 503 `deadline_exceeded` and aborts its provider requests.
+- Each request quotes up to 10 legs, two provider requests each, from a per-instance budget of 10 per 10
+  seconds. Each leg takes its two requests before its first is sent; when the budget is short it waits for the
+  refill, for at most 25 seconds from the start of quoting, and otherwise the request answers 503
+  `provider_rate_limited` with the wait. Each address may ask for 3 plans at once, then one every 20 seconds.
+  Both limits are per server instance; a deployment should also limit the route in front of the app.
+- A request has 45 seconds; past that it answers 503 `deadline_exceeded` and aborts its provider requests.
 - An unexpected failure is logged as one line: the API path, the code, the error classes and the host of an
   upstream URL reduced to its last two labels. No error message or URL is logged, since an RPC URL can carry a key.
 - `KYBERSWAP_CLIENT_ID` identifies the deployment to the provider. It is not a secret.

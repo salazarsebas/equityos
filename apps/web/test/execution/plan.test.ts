@@ -8,8 +8,8 @@ import {
   parseAbi,
   parseAbiParameters,
 } from "viem";
-import type { CheckResult } from "../../src/server/execution/checks";
 import { KYBERSWAP_ROUTER, planHash } from "../../src/lib/execution/calldata";
+import type { CheckResult } from "../../src/server/execution/checks";
 import {
   buildExecutionPlan,
   DEADLINE_TOLERANCE_SECONDS,
@@ -17,9 +17,11 @@ import {
   type ExecutionDependencies,
   type ExecutionLeg,
   type ExecutionPlanInput,
+  MAX_EXECUTION_LEGS,
   MULTIPLIER_WINDOW_SECONDS,
   PLAN_TTL_SECONDS,
   ProviderRateLimitedError,
+  QUOTE_PACING_SECONDS,
 } from "../../src/server/execution/plan";
 import type { QuoteProvider } from "../../src/server/execution/provider";
 import type { Jurisdiction } from "../../src/server/jurisdiction";
@@ -234,8 +236,8 @@ describe("blocking checks", () => {
     });
     const empty = await plan({ input: { reference: { status: "ready", legs: [] } } });
     expect(empty.blockedBy[0]).toMatchObject({ reason: "no_legs" });
-    const many = Array.from({ length: 6 }, () => buyLeg());
-    expect((await plan({ legs: many })).blockedBy[0]).toMatchObject({ reason: "too_many_legs", detail: "6" });
+    const many = Array.from({ length: 11 }, () => buyLeg());
+    expect((await plan({ legs: many })).blockedBy[0]).toMatchObject({ reason: "too_many_legs", detail: "11" });
   });
 
   test("a last close or unavailable reference blocks, a delayed one warns", async () => {
@@ -460,20 +462,89 @@ describe("deadlines, rate limits and warnings", () => {
     expect(past.blockedBy).toMatchObject([{ check: "plan_expiry", reason: "expired" }]);
   });
 
-  test("the provider budget is taken before quoting and a refusal throws with the wait", async () => {
+  test("each leg takes its budget before quoting and a wait past the pacing window throws with the wait", async () => {
     const taken: number[] = [];
     const budget = {
       take: (count: number) => {
         taken.push(count);
-        return { ok: false, retryAfterSeconds: 7 } as const;
+        return { ok: false, retryAfterSeconds: QUOTE_PACING_SECONDS + 1 } as const;
       },
     };
     const { provider, requests } = constructedProvider([sellLeg(), buyLeg()]);
     const error = await plan({ provider, budget }).catch((rejection: unknown) => rejection);
     expect(error).toBeInstanceOf(ProviderRateLimitedError);
-    expect(error).toMatchObject({ retryAfterSeconds: 7 });
-    expect(taken).toEqual([4]);
+    expect(error).toMatchObject({ retryAfterSeconds: QUOTE_PACING_SECONDS + 1 });
+    expect(taken.every((count) => count === 2)).toBe(true);
     expect(requests).toEqual([]);
+  });
+
+  test("a short budget waits for the refill and quotes every leg of a plan longer than one window", async () => {
+    const tokens = Array.from(
+      { length: MAX_EXECUTION_LEGS },
+      (_, index) => `0xb2000000000000000000000000000000000000${(index + 16).toString(16)}` as const,
+    );
+    const legs = tokens.map((token) => buyLeg({ token }));
+    const chain = tokens.reduce((built, token) => built.token(token), new FakeExecutionChain());
+    // A bucket of 10 requests refilled at one per second, on a clock the waits advance.
+    let clock = OPEN_AT;
+    let tokensLeft = 10;
+    let refilledAt = OPEN_AT;
+    const budget = {
+      take: (count: number) => {
+        tokensLeft = Math.min(10, tokensLeft + (clock - refilledAt));
+        refilledAt = clock;
+        if (count <= tokensLeft) {
+          tokensLeft -= count;
+          return { ok: true } as const;
+        }
+        return { ok: false, retryAfterSeconds: Math.ceil(count - tokensLeft) } as const;
+      },
+    };
+    const waits: number[] = [];
+    const sleep = async (ms: number) => {
+      waits.push(ms);
+      clock += ms / 1000;
+    };
+    const { provider } = constructedProvider(legs);
+    const built = await buildExecutionPlan(
+      { provider, client: chain.client(), now: () => clock, providerBudget: budget, signal: NO_DEADLINE, sleep },
+      {
+        account: ACCOUNT,
+        reference: { status: "ready", legs },
+        jurisdiction: PERMITTED,
+        slippageBps: 50,
+        maxDeviationBps: 100,
+        allowUnsimulated: false,
+      },
+    );
+    expect(built.legs.every((leg) => leg.quoted !== null)).toBe(true);
+    expect(built.checks.some(({ reason }) => reason === "too_many_legs")).toBe(false);
+    expect(waits.length).toBeGreaterThan(0);
+    expect(clock - OPEN_AT).toBeLessThanOrEqual(QUOTE_PACING_SECONDS);
+  });
+
+  test("an abort while waiting for the budget stops with DeadlineExceededError", async () => {
+    const controller = new AbortController();
+    const budget = { take: () => ({ ok: false, retryAfterSeconds: 3 }) as const };
+    const pending = buildExecutionPlan(
+      {
+        provider: constructedProvider([buyLeg()]).provider,
+        client: wallet().client(),
+        now: () => OPEN_AT,
+        providerBudget: budget,
+        signal: controller.signal,
+      },
+      {
+        account: ACCOUNT,
+        reference: { status: "ready", legs: [buyLeg()] },
+        jurisdiction: PERMITTED,
+        slippageBps: 50,
+        maxDeviationBps: 100,
+        allowUnsimulated: false,
+      },
+    );
+    controller.abort();
+    await expect(pending).rejects.toBeInstanceOf(DeadlineExceededError);
   });
 
   test("a 429 of the provider fails the plan fast with the provider's wait", async () => {

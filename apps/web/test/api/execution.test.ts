@@ -1,7 +1,7 @@
 import { describe, expect, spyOn, test } from "bun:test";
-import { EXECUTION_STATEMENT, MAX_BODY_BYTES } from "../../src/server/api/execution";
 import { planHash } from "../../src/lib/execution/calldata";
-import { createExecutionLimits } from "../../src/server/execution/limits";
+import { EXECUTION_STATEMENT, MAX_BODY_BYTES } from "../../src/server/api/execution";
+import { createExecutionLimits, TokenBucket } from "../../src/server/execution/limits";
 import type { PlannedCall } from "../../src/server/execution/simulate";
 import { ABOVE, executionResponses, INDEX, post, READY_BODY, setup } from "./execution-support";
 import { body, RECORDED_AT } from "./support";
@@ -126,22 +126,29 @@ describe("POST /api/v1/portfolio/execution-plan", () => {
     expect((await handler(from("192.0.2.1"), undefined)).status).toBe(400);
   });
 
-  test("takes the plan's provider requests from the instance budget, and answers 503 when it is spent", async () => {
+  test("takes the plan's provider requests from the instance budget, and waits for its refill", async () => {
     let ms = 1_000_000;
-    const handler = await setup({ limits: createExecutionLimits(() => ms) });
-    const first = await plan(handler, post(READY_BODY));
-    expect(first.response.status).toBe(200);
-    // Each leg takes two of the 10 provider requests the instance may make in 10 seconds.
-    const perPlan = first.data.legs.length * 2;
-    for (let made = perPlan; made + perPlan <= 10; made += perPlan) {
+    const waits: number[] = [];
+    const sleep = async (wait: number) => {
+      waits.push(wait);
+      ms += wait;
+    };
+    const handler = await setup({ limits: createExecutionLimits(() => ms), sleep });
+    // Each leg takes two of the 10 provider requests the instance may make in 10 seconds: plans past that wait.
+    for (let made = 0; made < 4; made += 1) {
       expect((await handler(post(READY_BODY), undefined)).status).toBe(200);
     }
+    expect(waits.length).toBeGreaterThan(0);
+  });
+
+  test("answers 503 provider_rate_limited when the budget would refill only after the pacing window", async () => {
+    const ms = 1_000_000;
+    const limits = { ...createExecutionLimits(() => ms), provider: new TokenBucket(2, 1 / 60, () => ms) };
+    const handler = await setup({ limits, sleep: async () => {} });
     const spent = await handler(post(READY_BODY), undefined);
     expect(spent.status).toBe(503);
     expect((await body(spent)).error?.code).toBe("provider_rate_limited");
-    expect(Number(spent.headers.get("retry-after"))).toBeGreaterThan(0);
-    ms += 10_000;
-    expect((await handler(post(READY_BODY), undefined)).status).toBe(200);
+    expect(Number(spent.headers.get("retry-after"))).toBeGreaterThan(25);
   });
 
   test("a 429 of the provider fails fast with 503 provider_rate_limited and its Retry-After", async () => {

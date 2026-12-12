@@ -10,18 +10,19 @@ import {
 import type { Address } from "viem";
 import {
   buildExecutionPlan,
-  DeadlineExceededError,
-  type ExecutionLimits,
-  ProviderRateLimitedError,
   DEFAULT_MAX_DEVIATION_BPS,
   DEFAULT_SLIPPAGE_BPS,
+  DeadlineExceededError,
   EXECUTION_CHAIN_ID,
   type ExecutionClient,
+  type ExecutionDependencies,
   type ExecutionLeg,
+  type ExecutionLimits,
   type ExecutionPlan,
   KYBERSWAP_ROUTER,
   MAX_DEVIATION_BPS,
   MAX_SLIPPAGE_BPS,
+  ProviderRateLimitedError,
   type QuoteProvider,
   type ReferenceOutcome,
 } from "@/server/execution";
@@ -55,13 +56,16 @@ export interface ExecutionApiOptions extends PortfolioApiOptions {
   readonly limits: ExecutionLimits;
   /** Overall deadline of one request, in milliseconds. Defaults to `REQUEST_DEADLINE_MS`. */
   readonly deadlineMs?: number;
+  /** Waits for the provider budget to refill. Defaults to a timer. */
+  readonly sleep?: ExecutionDependencies["sleep"];
 }
 
 /**
- * Overall deadline of one request: 20 seconds. Five legs at two provider requests each, the reads and the
- * simulation fit well within it; past it the request answers 503 `deadline_exceeded` and stops its requests.
+ * Overall deadline of one request: 45 seconds. Quotes are paced over at most `QUOTE_PACING_SECONDS` (25), which
+ * leaves 20 seconds for the last quotes, the reads and the simulation; past it the request answers 503
+ * `deadline_exceeded` and stops its requests.
  */
-export const REQUEST_DEADLINE_MS = 20_000;
+export const REQUEST_DEADLINE_MS = 45_000;
 
 interface ExecutionRequest {
   readonly address: Address;
@@ -307,6 +311,7 @@ async function build(
       now: options.now ?? systemClock,
       providerBudget: options.limits.provider,
       signal,
+      ...(options.sleep === undefined ? {} : { sleep: options.sleep }),
     },
     {
       account: body.address,

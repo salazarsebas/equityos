@@ -70,6 +70,8 @@ export interface Setup {
   readonly nodeEnv?: string;
   readonly limits?: ExecutionLimits;
   readonly deadlineMs?: number;
+  /** Waits for the provider budget to refill; defaults to a timer. */
+  readonly sleep?: (ms: number, signal: AbortSignal) => Promise<void>;
   /** Replaces the provider; it receives the provider the default setup would use. */
   readonly provider?: (base: QuoteProvider) => QuoteProvider;
 }
@@ -97,6 +99,7 @@ export async function setup(options: Setup = {}) {
     env: { NODE_ENV: options.nodeEnv ?? "production" },
     limits: options.limits ?? createExecutionLimits(),
     ...(options.deadlineMs === undefined ? {} : { deadlineMs: options.deadlineMs }),
+    ...(options.sleep === undefined ? {} : { sleep: options.sleep }),
   });
 }
 
